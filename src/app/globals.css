@@ -46,8 +46,8 @@
   --color-accent: var(--room-accent);
   --color-accent-ink: var(--room-accent-ink);
   --color-plate: var(--room-plate-bg);
-  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), Menlo, Monaco, monospace;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, Monaco, monospace;
 }
 
 :root {
@@ -63,7 +63,7 @@ html {
 body {
   background-color: var(--room-canvas);
   color: var(--room-ink);
-  font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
