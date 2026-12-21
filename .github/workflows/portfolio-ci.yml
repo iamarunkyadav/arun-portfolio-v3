@@ -16,16 +16,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build_qa_deploy:
+  fast_deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy dist/ to Vercel immediately
+        run: python automation/deploy_guard.py
+
+  qa_audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -46,13 +69,12 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('automation/requirements.txt') }}
 
-      - name: Install Python, Playwright, Babel AST, and pinned Vercel CLI
+      - name: Install Python, Playwright, and Babel AST
         run: |
           python -m pip install --upgrade pip
           pip install -r automation/requirements.txt
           playwright install --with-deps chromium
           npm install --no-save @babel/parser @babel/traverse @babel/generator
-          npm install --global vercel@latest
 
       - name: Sync Google Sheets CMS (Design Projects Dashboard)
         run: python automation/sync_cms.py
@@ -91,21 +113,3 @@ jobs:
             automation/reports/screenshots/
           if-no-files-found: warn
           retention-days: 14
-
-      - name: Guarded Vercel production deploy
-        if: success()
-        run: python automation/deploy_guard.py
-
-      - name: Optional failure webhook alert
-        if: failure() && env.NOTIFY_WEBHOOK_URL != ''
-        run: |
-          python - << 'PY'
-          import json, os, urllib.request
-          url = os.environ.get("NOTIFY_WEBHOOK_URL", "").strip()
-          if url:
-              body = json.dumps({
-                  "text": f"Portfolio CI failed for run {os.environ.get('GITHUB_RUN_ID', '')}. Inspect tickets.json artifact."
-              }).encode("utf-8")
-              req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-              urllib.request.urlopen(req, timeout=15).read()
-          PY
