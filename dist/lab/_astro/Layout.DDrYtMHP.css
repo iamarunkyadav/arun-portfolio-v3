@@ -75,14 +75,7 @@ html,body{max-width:100%;overflow-x:clip;}
 
 
 /* site-clone-3tier-responsive */
-.hero_letters {
-  display: flex !important;
-  align-items: flex-end !important;
-  justify-content: space-between !important;
-  width: 100% !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
-}
+
 @media screen and (max-width: 768px) {
   .hero_letters text {
     stroke-width: 3.5px !important;
@@ -92,10 +85,7 @@ html,body{max-width:100%;overflow-x:clip;}
   html, body {
     overflow-x: clip;
   }
-  .hero_letters {
-    max-width: 2560px;
-    margin: 0 auto;
-  }
+  
 }
 
 /* Manrope sans-serif override (replaces serif fonts) */
