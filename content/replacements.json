@@ -150,7 +150,7 @@
       "selector": "svg[viewBox='0 0 26 150']",
       "action": "set_attr",
       "attr": "aria-label",
-      "value": "arunyadav"
+      "value": "iamarunkyadav"
     },
     {
       "id": "lab-hero-letters-aria",
@@ -158,7 +158,7 @@
       "selector": ".hero_letters",
       "action": "set_attr",
       "attr": "aria-label",
-      "value": "arunyadav"
+      "value": "iamarunkyadav"
     }
   ],
   "js_exact_or_substring": [
