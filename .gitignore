@@ -1,4 +1,5 @@
 node_modules
+node_modules/
 .next
 out
 .vercel
@@ -8,3 +9,9 @@ out
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+.env*
+__pycache__/
+*.pyc
+overnight-audit.log
+automation/state/*.lock
+automation/reports/screenshots/

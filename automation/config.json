@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "repo_dir": ".",
+  "dist_dir": "dist",
+  "cms": {
+    "spreadsheet_id": "1tlbtgSP_bTU21MvZs44UNCoRMtbI8oN4BH0UuChv2Os",
+    "sheet_name": "Project Tracker",
+    "fallback_tab": "Dashboard",
+    "skip_statuses": ["archived", "hidden", "draft"],
+    "field_limits": {
+      "title": 48,
+      "short_title": 24,
+      "summary": 180,
+      "role": 40
+    },
+    "output_path": "content/cms_data.json"
+  },
+  "routes": [
+    "/",
+    "/lab/",
+    "/lab/cases/",
+    "/lab/cases/bulletproof/",
+    "/lab/cases/depo-studio/",
+    "/lab/cases/dima-kutsenko/",
+    "/lab/cases/orb-space/",
+    "/lab/cases/runway/",
+    "/lab/contact/",
+    "/lab/privacy-policy/",
+    "/product/",
+    "/product/about/",
+    "/product/collection/",
+    "/product/collection/custom-styles-still-make-sense/",
+    "/product/collection/how-i-keep-up-with-news/",
+    "/product/collection/my-old-portfolios/",
+    "/product/collection/playing-with-grids/",
+    "/product/contact/",
+    "/product/projects/feedback/",
+    "/product/projects/happystack/",
+    "/product/projects/plutus/",
+    "/product/projects/voy/",
+    "/visual/",
+    "/visual/journal/"
+  ],
+  "viewports": [
+    { "name": "phone", "width": 390, "height": 844 },
+    { "name": "laptop", "width": 1440, "height": 900 },
+    { "name": "monitor", "width": 2560, "height": 1440 }
+  ],
+  "forbidden_terms": [
+    "encriss",
+    "scope entertainment"
+  ],
+  "placeholder_watch": [
+    "stabondar",
+    "stas bondar",
+    "rekhchand",
+    "half of eight",
+    "halfof8",
+    "half of a journal",
+    "loopsii",
+    "creative developer",
+    "independent of the year",
+    "anton sokolov",
+    "asia/tokyo"
+  ],
+  "optional_404s": [
+    "logo.B65Wliuk.glb",
+    "model-1.B_txL4GN.glb"
+  ],
+  "missing_lab_webgl_assets": [
+    "Video-mask.BiUbVwq1.png",
+    "logo-mask.Sz_JTJ3U.svg",
+    "cloud.7X8VmfOr.png",
+    "noise.rhdFmL1a.webp",
+    "logo.B65Wliuk.glb",
+    "model-1.B_txL4GN.glb"
+  ],
+  "qa": {
+    "wait_after_networkidle_ms": 1200,
+    "navigation_timeout_ms": 30000,
+    "overflow_tolerance_px": 2,
+    "screenshots_dir": "automation/reports/screenshots",
+    "tickets_path": "automation/state/tickets.json"
+  },
+  "deploy": {
+    "lock_path": "automation/state/deploy.lock",
+    "status_path": "automation/state/status.json",
+    "last_hash_path": "automation/state/last_hash.txt",
+    "stop_file": "STOP_LOOP",
+    "timeout_seconds": 300,
+    "heartbeat_seconds": 25,
+    "max_retries": 2,
+    "backoff_seconds": 15
+  }
+}

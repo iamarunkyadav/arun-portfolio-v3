@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0",
+  "identity": {
+    "name": "Arun Kumar Yadav",
+    "short_name": "Arun K. Yadav",
+    "email": "iamarunkyadav@gmail.com",
+    "domain": "iamarunkyadav.com",
+    "location": "Chandigarh, India",
+    "timezone": "Asia/Kolkata",
+    "role": "Product & Visual Designer"
+  },
+  "protected_route_slugs": [
+    "/product/projects/voy/",
+    "/product/projects/plutus/",
+    "/product/projects/happystack/",
+    "/product/projects/feedback/"
+  ],
+  "text_replacements": [
+    { "old": "hello@rekhchandsahu.com", "new": "iamarunkyadav@gmail.com" },
+    { "old": "hello.rekhchand@gmail.com", "new": "iamarunkyadav@gmail.com" },
+    { "old": "rekhchandsahu", "new": "iamarunkyadav" },
+    { "old": "rekhchand_design", "new": "iamarunkyadav" },
+    { "old": "rekhchandsahu.com", "new": "iamarunkyadav.com" },
+    { "old": "Rekhchand Sahu", "new": "Arun K. Yadav" },
+    { "old": "hello@stabondar.com", "new": "iamarunkyadav@gmail.com" },
+    { "old": "hey@stabondar.com", "new": "iamarunkyadav@gmail.com" },
+    { "old": "Stas Bondar", "new": "Arun Yadav" },
+    { "old": "Stanislav Bondar", "new": "Arun Kumar Yadav" },
+    { "old": "stabondar.com", "new": "iamarunkyadav.com" },
+    { "old": "HALF OF THE JOURNAL", "new": "ARUN VISUAL JOURNAL" },
+    { "old": "Half of a Journal", "new": "Arun Visual Journal" },
+    { "old": "Half of Eight", "new": "Arun K. Yadav" },
+    { "old": "halfof8.com", "new": "iamarunkyadav.com" },
+    { "old": "info@halfof8.com", "new": "iamarunkyadav@gmail.com" },
+    { "old": "Loopsii", "new": "Unblox" }
+  ],
+  "product_font_map": [
+    {
+      "old": "url(../_astro/Instrument Serif-Ultralight.fq-4W-Eu.woff2)format(\"woff2\")",
+      "new": "url(\"/fonts/instrument-serif-regular.ttf\") format(\"truetype\")"
+    },
+    {
+      "old": "url(../_astro/Instrument Serif-UltralightItalic.DRFp7sTr.woff2)format(\"woff2\")",
+      "new": "url(\"/fonts/instrument-serif-italic.ttf\") format(\"truetype\")"
+    },
+    {
+      "old": "url(../_astro/Sora-Regular.978PBIaN.woff2)format(\"woff2\")",
+      "new": "url(\"/fonts/sora-var.ttf\") format(\"truetype\")"
+    },
+    {
+      "old": "url(../_astro/Sora-Book.8gtBOkHq.woff2)format(\"woff2\")",
+      "new": "url(\"/fonts/sora-var.ttf\") format(\"truetype\")"
+    },
+    {
+      "old": "url(../_astro/Geist Mono-Regular.CcDbH3Bk.woff2)format(\"woff2\")",
+      "new": "url(\"/fonts/geist-mono-var.ttf\") format(\"truetype\")"
+    }
+  ],
+  "html_selectors": [
+    {
+      "id": "product-hero-h1",
+      "scope": "product/index.html",
+      "selector": "h1.hero-h1",
+      "action": "set_attr",
+      "attr": "aria-label",
+      "value": "Arun K. Yadav"
+    },
+    {
+      "id": "product-hero-word-1",
+      "scope": "product/index.html",
+      "selector": "h1.hero-h1 .hero-word-mask:nth-of-type(1) .hero-word",
+      "action": "set_inner_html",
+      "value": "A<em data-astro-cid-glgfkru5>ru</em>n K."
+    },
+    {
+      "id": "product-hero-word-2",
+      "scope": "product/index.html",
+      "selector": "h1.hero-h1 .hero-word-mask:nth-of-type(2) .hero-word",
+      "action": "set_inner_html",
+      "value": "Y<em data-astro-cid-glgfkru5>ad</em>av"
+    },
+    {
+      "id": "product-nav-dropdown-projects",
+      "scope": "product/**/*.html",
+      "selector": "a.nav-dropdown-link span",
+      "action": "map_text",
+      "map": {
+        "Voy": "Figo",
+        "Plutus": "Unblox",
+        "Happystack": "Preschool",
+        "Feedback": "Wedding"
+      }
+    },
+    {
+      "id": "product-more-projects-titles",
+      "scope": "product/index.html",
+      "selector": "h3.mp-title",
+      "action": "map_text",
+      "map": {
+        "Needl": "Qrio",
+        "Manual": "Kinder",
+        "Peblo": "Trees",
+        "4ward": "Craft",
+        "Perry": "Brand",
+        "Insightreel": "Convocation",
+        "Jamboree": "PlayLab",
+        "Roobka": "Sketch",
+        "Ninedots": "365Days",
+        "Tipple": "Victor"
+      }
+    },
+    {
+      "id": "product-case-study-h1",
+      "scope": "product/projects/*/index.html",
+      "selector": "h1.hero-h1 span",
+      "action": "map_text",
+      "map": {
+        "Voy": "Figo",
+        "Plutus": "Unblox",
+        "Happystack": "Preschool",
+        "Feedback": "Wedding"
+      }
+    },
+    {
+      "id": "visual-journal-label",
+      "scope": "visual/journal/index.html",
+      "selector": ".et-label",
+      "action": "replace_text_contains",
+      "contains": "Half of a Journal",
+      "value": "Arun Visual Journal"
+    },
+    {
+      "id": "lab-privacy-policy-copy",
+      "scope": "lab/privacy-policy/index.html",
+      "selector": "body",
+      "action": "map_text_nodes",
+      "map": {
+        "Stanislav Bondar": "Arun Kumar Yadav",
+        "Stas Bondar": "Arun Kumar Yadav",
+        "creative developer": "product designer",
+        "Creative Developer": "Product Designer"
+      }
+    },
+    {
+      "id": "lab-side-logo-aria",
+      "scope": "lab/**/*.html",
+      "selector": "svg[viewBox='0 0 26 150']",
+      "action": "set_attr",
+      "attr": "aria-label",
+      "value": "arunyadav"
+    },
+    {
+      "id": "lab-hero-letters-aria",
+      "scope": "lab/index.html",
+      "selector": ".hero_letters",
+      "action": "set_attr",
+      "attr": "aria-label",
+      "value": "arunyadav"
+    }
+  ],
+  "js_exact_or_substring": [
+    {
+      "id": "lab-copymail",
+      "scope": "lab/_astro/CopyMail*.js",
+      "match_type": "exact_or_substring",
+      "old": "hey@stabondar.com",
+      "new": "iamarunkyadav@gmail.com"
+    },
+    {
+      "id": "lab-cube-utm",
+      "scope": "lab/_astro/Cube*.js",
+      "match_type": "exact_or_substring",
+      "old": "stabondar.com",
+      "new": "iamarunkyadav.com"
+    },
+    {
+      "id": "visual-clock-timezone",
+      "scope": "visual/_next/static/chunks/180-*.js",
+      "match_type": "exact",
+      "old": "Asia/Tokyo",
+      "new": "Asia/Kolkata"
+    },
+    {
+      "id": "visual-email",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "info@halfof8.com",
+      "new": "iamarunkyadav@gmail.com"
+    },
+    {
+      "id": "visual-linkedin-handle",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "anton-halfof8",
+      "new": "iamarunkyadav"
+    },
+    {
+      "id": "visual-domain",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "halfof8.com",
+      "new": "iamarunkyadav.com"
+    },
+    {
+      "id": "visual-substack",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "halfof8.substack.com",
+      "new": "iamarunkyadav.com"
+    },
+    {
+      "id": "visual-handle-slash",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "/halfof8",
+      "new": "/iamarunkyadav"
+    },
+    {
+      "id": "visual-handle-at",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "@halfof8",
+      "new": "@iamarunkyadav"
+    },
+    {
+      "id": "visual-heading-en",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "Half of Eight",
+      "new": "Arun K. Yadav"
+    },
+    {
+      "id": "visual-journal-back-en",
+      "scope": "visual/_next/static/chunks/pages/journal-*.js",
+      "match_type": "exact",
+      "old": "Back to Half of Eight",
+      "new": "Back to Arun K. Yadav"
+    },
+    {
+      "id": "visual-journal-back-ja",
+      "scope": "visual/_next/static/chunks/pages/journal-*.js",
+      "match_type": "exact",
+      "old": "ハーフ オブ エイトへ戻る",
+      "new": "Back to Arun K. Yadav"
+    },
+    {
+      "id": "visual-author-alt-en",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "Anton Sokolov",
+      "new": "Arun Kumar Yadav"
+    },
+    {
+      "id": "visual-author-alt-ja",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "アントン・ソコロフ",
+      "new": "Arun Kumar Yadav"
+    },
+    {
+      "id": "visual-greeting-en",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "Hi, I'm Anton.",
+      "new": "Hi, I'm Arun."
+    },
+    {
+      "id": "visual-greeting-ja",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "こんにちは、アントンです。",
+      "new": "Hi, I'm Arun."
+    },
+    {
+      "id": "visual-ja-jetbrains-role",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "のデザイン・戦略ディレクターを務めています。",
+      "new": " "
+    },
+    {
+      "id": "visual-ja-jetbrains-label",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "JetBrains",
+      "new": "iamarunkyadav.com"
+    },
+    {
+      "id": "visual-card-space-title",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "JetBrains Super App",
+      "new": "Preschool-Talks-Web"
+    },
+    {
+      "id": "visual-card-fleet-title",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "JetBrains Fleet",
+      "new": "Figo Telemetry V2"
+    },
+    {
+      "id": "visual-card-journal-title",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "Half of a Journal",
+      "new": "Arun Visual Journal"
+    },
+    {
+      "id": "visual-card-tokyo-liminal",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "Tokyo Liminal Spaces. Short Film",
+      "new": "Unblox Toy & Game Design"
+    },
+    {
+      "id": "visual-card-tokyo-home",
+      "scope": "visual/_next/static/chunks/pages/index-*.js",
+      "match_type": "exact",
+      "old": "Virtual walk to demolished Tokyo home",
+      "new": "Kinder Panda Children's Book"
+    },
+    {
+      "id": "visual-og-meta-img",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "halfof8_og_meta.jpg",
+      "new": "journal-01_w600.webp"
+    },
+    {
+      "id": "visual-og-artworks-img",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "halfof8_og_artworks.jpeg",
+      "new": "journal-01_w600.webp"
+    },
+    {
+      "id": "visual-og-music-img",
+      "scope": "visual/_next/static/chunks/pages/*.js",
+      "match_type": "exact_or_substring",
+      "old": "halfof8_og_music.jpeg",
+      "new": "journal-02_w600.webp"
+    }
+  ]
+}

@@ -1,15 +1,100 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "buildCommand": "npm run build",
-  "installCommand": "npm install",
+  "outputDirectory": "dist",
+  "buildCommand": "",
+  "installCommand": "",
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/product/about/index.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/product/about/index.html"
+    },
+    {
+      "source": "/collection",
+      "destination": "/product/collection/index.html"
+    },
+    {
+      "source": "/collection/",
+      "destination": "/product/collection/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/product/contact/index.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/product/contact/index.html"
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/product/projects/:slug/index.html"
+    },
+    {
+      "source": "/projects/:slug/",
+      "destination": "/product/projects/:slug/index.html"
+    },
+    {
+      "source": "/cases",
+      "destination": "/lab/cases/index.html"
+    },
+    {
+      "source": "/cases/",
+      "destination": "/lab/cases/index.html"
+    },
+    {
+      "source": "/cases/:slug",
+      "destination": "/lab/cases/:slug/index.html"
+    },
+    {
+      "source": "/cases/:slug/",
+      "destination": "/lab/cases/:slug/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/lab/privacy-policy/index.html"
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/lab/privacy-policy/index.html"
+    },
+    {
+      "source": "/journal",
+      "destination": "/visual/journal/index.html"
+    },
+    {
+      "source": "/journal/",
+      "destination": "/visual/journal/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(webp|png|jpg|jpeg|svg|woff2|woff|ttf|mp4|glb|css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
