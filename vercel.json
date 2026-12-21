@@ -89,11 +89,20 @@
       ]
     },
     {
-      "source": "/(.*)\\.(webp|png|jpg|jpeg|svg|woff2|woff|ttf|mp4|glb|css|js)",
+      "source": "/(.*)\\.(webp|png|jpg|jpeg|woff2|woff|ttf|mp4|glb)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css|svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

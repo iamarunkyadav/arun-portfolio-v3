@@ -66,6 +66,21 @@ jobs:
       - name: Run real-DOM Playwright QA across 24 routes x 3 viewports
         run: python automation/qa_playwright.py
 
+      - name: Run automated DevTools CWV & console audit
+        if: always()
+        run: python automation/devtools_audit.py
+
+      - name: Upload DevTools CWV & error report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-devtools-audit
+          path: |
+            automation/reports/devtools-audit.md
+            automation/reports/devtools-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload QA tickets and screenshots on failure
         if: failure()
         uses: actions/upload-artifact@v4
