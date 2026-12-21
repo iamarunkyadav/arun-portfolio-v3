@@ -1,17 +1,22 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "repo_dir": ".",
   "dist_dir": "dist",
   "cms": {
     "spreadsheet_id": "1tlbtgSP_bTU21MvZs44UNCoRMtbI8oN4BH0UuChv2Os",
-    "sheet_name": "Project Tracker",
-    "fallback_tab": "Dashboard",
+    "sheet_tabs": {
+      "product": "CMS: Product",
+      "visual": "CMS: Visual",
+      "lab": "CMS: Lab"
+    },
+    "blocked_terms_tab": "Blocked Terms",
     "skip_statuses": ["archived", "hidden", "draft"],
+    "auto_skip_blocked_rows": true,
     "field_limits": {
-      "title": 48,
-      "short_title": 24,
-      "summary": 180,
-      "role": 40
+      "title": 64,
+      "short_title": 32,
+      "summary": 320,
+      "role": 120
     },
     "output_path": "content/cms_data.json"
   },
