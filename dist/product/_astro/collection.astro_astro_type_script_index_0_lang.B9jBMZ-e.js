@@ -1,0 +1,1 @@
+import{r as e}from"./scrollAnims.BFugGmf9.js";document.addEventListener(`astro:page-load`,e);

@@ -1,0 +1,1 @@
+import{t as e}from"./CoverSrc.BEr2Q6S1.js";var t=t=>{let n=[];return t.forEach((t,r)=>{let i=t.querySelector(`img`);if(i){let t=e(i);i.src||=t;let r=i.alt;n.push({url:t,name:r,type:`textureLoader`})}}),n};export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./gsap.DLtO1XXh.js";import{t}from"./ScrollTrigger.DcXRsn5E.js";e.registerPlugin(t);var n=class{constructor(){let e=document.querySelector(`body`);e.classList.add(`at-top`),t.create({trigger:`body`,start:`top top`,end:`300 top`,onLeave:()=>e.classList.remove(`at-top`),onEnterBack:()=>e.classList.add(`at-top`)})}};export{n as default};

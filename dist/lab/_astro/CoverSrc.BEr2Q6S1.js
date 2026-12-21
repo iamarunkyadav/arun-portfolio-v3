@@ -1,0 +1,1 @@
+var e=e=>window.innerWidth<=1024&&e.getAttribute(`data-src-small`)||e.getAttribute(`data-src`);export{e as t};

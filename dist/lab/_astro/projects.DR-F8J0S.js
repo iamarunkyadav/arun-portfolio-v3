@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/Loading.f20b1r79.js","_astro/gsap.DLtO1XXh.js"])))=>i.map(i=>d[i]);
+import{f as e}from"./Layout.astro_astro_type_script_index_0_lang.V01KhsVc.js";var t=class{constructor(e,t,n){this.app=e,this.delay=t,this.main=n,this.ready=this.load()}async load(){let[t]=await Promise.all([e(()=>import(`./Loading.f20b1r79.js`),__vite__mapDeps([0,1]))]);this.loading=new t.default(this.app,this.main,this.app.gl,this.delay)}};export{t as default};

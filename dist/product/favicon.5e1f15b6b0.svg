@@ -1,0 +1,83 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    #code {
+      opacity: 0;
+      visibility: hidden;
+      animation: showCode 2.4s steps(1) infinite;
+    }
+
+    #design {
+      opacity: 1;
+      visibility: visible;
+      animation: showDesign 2.4s steps(1) infinite;
+    }
+
+    @keyframes showDesign {
+      0%, 49.99% {
+        opacity: 1;
+        visibility: visible;
+      }
+      50%, 100% {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes showCode {
+      0%, 49.99% {
+        opacity: 0;
+        visibility: hidden;
+      }
+      50%, 100% {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  </style>
+  <g id="favicon">
+    <rect width="100" height="100" rx="8" fill="black"></rect>
+    <g id="code" clip-path="url(#clip0_4683_29552)">
+      <path d="M84 50H92V58H84V50Z" fill="white"></path>
+      <path d="M76 58H84V66H76V58Z" fill="white"></path>
+      <path d="M68 66H76V74H68V66Z" fill="white"></path>
+      <path d="M60 74H68V82H60V74Z" fill="white"></path>
+      <path d="M60 18H68V26H60V18Z" fill="white"></path>
+      <path d="M68 26H76V34H68V26Z" fill="white"></path>
+      <path d="M76 34H84V42H76V34Z" fill="white"></path>
+      <path d="M84 42H92V50H84V42Z" fill="white"></path>
+      <path d="M16 34H24V42H16V34Z" fill="white"></path>
+      <path d="M44 50H52V58H44V50Z" fill="white"></path>
+      <path d="M8 42H16V50H8V42Z" fill="white"></path>
+      <path d="M40 58H48V66H40V58Z" fill="white"></path>
+      <path d="M32 74H40V82H32V74Z" fill="white"></path>
+      <path d="M32 18H40V26H32V18Z" fill="white"></path>
+      <path d="M52 34H60V42H52V34Z" fill="white"></path>
+      <path d="M8 50H16V58H8V50Z" fill="white"></path>
+      <path d="M16 58H24V66H16V58Z" fill="white"></path>
+      <path d="M24 66H32V74H24V66Z" fill="white"></path>
+      <path d="M24 26H32V34H24V26Z" fill="white"></path>
+      <path d="M48 42H56V50H48V42Z" fill="white"></path>
+    </g>
+    <g id="design">
+      <path d="M47 14H53V86H47V14Z" fill="white"></path>
+      <path d="M14 47H86V53H14V47Z" fill="white"></path>
+      <path d="M58 34H66V42H58V34Z" fill="white"></path>
+      <path d="M50 42H58V50H50V42Z" fill="white"></path>
+      <path d="M42 50H50V58H42V50Z" fill="white"></path>
+      <path d="M34 58H42V66H34V58Z" fill="white"></path>
+      <path d="M26 66H34V74H26V66Z" fill="white"></path>
+      <path d="M26 26H34V34H26V26Z" fill="white"></path>
+      <path d="M34 34H42V42H34V34Z" fill="white"></path>
+      <path d="M42 42H50V50H42V42Z" fill="white"></path>
+      <path d="M50 50H58V58H50V50Z" fill="white"></path>
+      <path d="M58 58H66V66H58V58Z" fill="white"></path>
+      <path d="M66 66H74V74H66V66Z" fill="white"></path>
+      <path d="M66 26H74V34H66V26Z" fill="white"></path>
+    </g>
+  </g>
+  <defs>
+    <clipPath id="clip0_4683_29552">
+      <rect width="80" height="80" fill="white" transform="translate(10 10)"></rect>
+    </clipPath>
+  </defs>
+</svg>

@@ -1,0 +1,1 @@
+var e=`/lab/_astro/model-1.B_txL4GN.glb`;export{e as t};

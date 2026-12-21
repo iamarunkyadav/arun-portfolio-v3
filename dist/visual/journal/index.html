@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visual - Arun Journal</title>
+  <style>
+    :root {
+      --bg: #12101c;
+      --active-bg: #12101c;
+      --line: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f2;
+      --muted: rgba(245, 245, 242, 0.65);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--active-bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top floating pill */
+    .top-pill {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(16, 16, 18, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .top-pill:hover {
+      background: rgba(34, 34, 38, 0.92);
+      border-color: rgba(255, 255, 255, 0.38);
+      transform: translateX(-50%) translateY(-1px);
+    }
+
+    /* 3D Infinite Stage */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      cursor: grab;
+      perspective: 960px;
+      perspective-origin: 50% 50%;
+      touch-action: none;
+    }
+    #viewport.dragging { cursor: grabbing; }
+    body.gallery-mode #viewport {
+      cursor: default;
+      perspective: none;
+    }
+
+    #canvas-grid {
+      position: fixed;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    /* Cards (both 3D Wall & Horizontal Gallery reuse the same DOM nodes for silky transitions!) */
+    .card {
+      position: absolute;
+      width: var(--cw, 360px);
+      height: var(--ch, 480px);
+      left: 50%;
+      top: 50%;
+      margin-left: calc(var(--cw, 360px) * -0.5);
+      margin-top: calc(var(--ch, 480px) * -0.5);
+      transform-style: preserve-3d;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: opacity 0.45s ease, width 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.22, 1, 0.36, 1), margin 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.gallery-mode .card {
+      width: var(--gw, 440px);
+      height: var(--gh, 586px);
+      margin-left: calc(var(--gw, 440px) * -0.5);
+      margin-top: calc(var(--gh, 586px) * -0.5);
+      transition: opacity 0.32s ease, width 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1), margin 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-hover {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+    }
+    body:not(.gallery-mode) .card:hover .card-hover { --tz: 44px; }
+    body.gallery-mode .card-hover { transform: none !important; }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.gallery-mode .card.story-open .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+      transform-style: preserve-3d;
+    }
+    .front {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      background: #141418;
+    }
+    /* Specular sheen on hover in 3D grid (controlled by Glow toggle: off / soft / full) */
+    body[data-glow="off"] { --glow-alpha: 0; }
+    body[data-glow="soft"] { --glow-alpha: 0.08; }
+    body[data-glow="full"] { --glow-alpha: 0.22; }
+    .front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, var(--glow-alpha, 0)), transparent 58%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 4;
+    }
+    body:not(.gallery-mode):not([data-glow="off"]) .card:hover .front::after { opacity: 1; }
+
+    .front img.base {
+      position: absolute;
+      inset: -3%;
+      width: 106%;
+      height: 106%;
+      object-fit: cover;
+      pointer-events: none;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0px);
+      transition: transform 0.25s ease-out;
+      z-index: 1;
+    }
+    .front img.overlay {
+      position: absolute;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
+      object-fit: cover;
+      pointer-events: none;
+      transform: translate3d(calc(var(--px, 0px) * 2.1), calc(var(--py, 0px) * 2.1), 44px);
+      transition: transform 0.25s ease-out;
+      z-index: 2;
+    }
+    body.gallery-mode .front img.base,
+    body.gallery-mode .front img.overlay { transform: none; }
+
+    .art-caption {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transform: translate3d(calc(var(--px, 0px) * -0.9), calc(var(--py, 0px) * -0.9), 36px);
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+      margin: -20px;
+      padding: 46px 20px 18px;
+      transition: opacity 0.3s ease;
+    }
+    /* Keep wall clean like reference; reveal caption smoothly on hover in 3D grid */
+    .front.has-img .art-caption { opacity: 0; }
+    body.exploring:not(.gallery-mode) .card:hover .front.has-img .art-caption { opacity: 1; }
+    .art-idx { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.68); }
+    .art-title { font-size: clamp(16px, 1.45vw, 22px); font-weight: 600; line-height: 1.18; color: #fff; }
+    .art-date { font-size: 11px; color: rgba(255,255,255,0.58); font-variant-numeric: tabular-nums; }
+
+    /* Gallery Mode Story Back Face (exact match to reference framed card) */
+    .back {
+      transform: rotateY(180deg);
+      background: var(--active-bg);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+      padding: clamp(22px, 2.4vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      user-select: text;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+    .back h2 {
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .back .b-meta {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+    }
+    .back p {
+      font-size: clamp(13px, 1.05vw, 15px);
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Gallery Bottom Bar (exact match to reference screenshot!) */
+    .gallery-hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    body.gallery-mode .gallery-hud {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Mini timeline squares (bottom-left) */
+    .mini-timeline {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    body.gallery-mode .mini-timeline {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mt-dot {
+      width: 12px;
+      height: 16px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+    .mt-dot.active {
+      width: 22px;
+      height: 28px;
+      border-color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .g-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .g-btn, .g-select-btn {
+      height: 36px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 13px;
+      padding: 0 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .g-btn:hover, .g-select-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .g-select-wrap { position: relative; }
+    .g-select-btn {
+      min-width: 170px;
+      justify-content: space-between;
+    }
+    .g-menu {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      width: 260px;
+      max-height: 280px;
+      overflow-y: auto;
+      background: rgba(18, 18, 22, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 6px;
+      display: none;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+    }
+    .g-menu.open { display: block; }
+    .g-menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.82);
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .g-menu-item:hover, .g-menu-item.active {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    .g-icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 4px;
+    }
+    .g-icon-btn.active {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+    }
+
+    /* Grid Mode compact HUD */
+    .grid-hud {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(16, 16, 20, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    body.exploring:not(.gallery-mode) .grid-hud {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .pill:hover { color: #fff; }
+    .pill.active { background: #f5f5f2; color: #0b0b0c; }
+
+    /* Intro Glass Modal (matched closely to iamarunkyadav.com/journal reference) */
+    .intro-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 50% 48%, rgba(8, 8, 12, 0.28), rgba(6, 6, 10, 0.56) 82%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    body.exploring .intro-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-card {
+      width: min(352px, calc(100vw - 40px));
+      padding: 48px 34px 30px;
+      border-radius: 18px;
+      background: rgba(24, 24, 28, 0.62);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.62);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .intro-card h1 { font-size: 27px; font-weight: 500; line-height: 1.24; letter-spacing: -0.02em; color: #fff; }
+    .intro-card p { font-size: 13.5px; line-height: 1.54; color: rgba(255, 255, 255, 0.62); }
+    .start-btn {
+      margin-top: 8px; width: 100%; border: none; border-radius: 7px; padding: 16px 18px;
+      background: #ffffff; color: #0b0b0c; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em;
+      cursor: pointer; transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .start-btn:hover { background: #fff; transform: translateY(-1px); }
+    .awards { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 390px; padding: 0 12px; }
+    .award-pill {
+      font-size: 10.5px; color: rgba(255,255,255,0.78); background: rgba(14,14,18,0.88);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 5px 11px;
+    }
+
+    /* Green Journal Intro Transition (star pop + expanding hairline + curtain wipe) */
+    .entry-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #175c3c;
+      color: #f3f7ee;
+      clip-path: inset(0% 0% 0% 0%);
+      transition: clip-path 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease;
+      cursor: pointer;
+    }
+    .entry-transition.done {
+      clip-path: inset(0% 0% 100% 0%);
+      pointer-events: none;
+    }
+    .et-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: min(560px, calc(100vw - 48px));
+    }
+    .et-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(243, 247, 238, 0.72);
+      transform: scaleX(0);
+      animation: etLineGrow 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+    }
+    .et-line.left { transform-origin: right center; }
+    .et-line.right { transform-origin: left center; }
+    .et-star {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      transform: scale(0) rotate(-45deg);
+      animation: etStarPop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s forwards;
+    }
+    .et-label {
+      margin-top: 18px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(243, 247, 238, 0.85);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: etFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+    }
+    @keyframes etStarPop {
+      0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes etLineGrow {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes etFadeUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .entry-transition { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .mini-timeline { display: none; }
+      .g-select-btn { min-width: 120px; max-width: 150px; }
+      .g-btn .label { display: none; }
+      .top-pill { top: 14px; font-size: 12px; padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body data-glow="off">
+  <!-- Green Entry Transition Overlay -->
+  <div class="entry-transition" id="entry-transition" aria-hidden="true" title="Click to skip">
+    <div class="et-stage">
+      <span class="et-line left"></span>
+      <svg class="et-star" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 2L38.2 25.8L62 32L38.2 38.2L32 62L25.8 38.2L2 32L25.8 25.8L32 2Z" fill="#e8f7c5"/>
+      </svg>
+      <span class="et-line right"></span>
+    </div>
+    <div class="et-label">Arun Visual Journal</div>
+  </div>
+
+  <a class="top-pill" id="top-pill" href="/visual/">← Back to Visual</a>
+
+  <div class="intro-backdrop" id="intro">
+    <div class="intro-card">
+      <h1>日誌の半分。HALF<br />OF THE JOURNAL</h1>
+      <p>An infinite 3D grid displaying 3×4 artworks and their accompanying stories on the flip side.</p>
+      <p>Click any artwork to align into horizontal gallery view, shift the mood backdrop, and flip for the story.</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.52);margin-top:-6px;">Scroll, drag, or use keyboard arrows</p>
+      <button class="start-btn" id="start-btn">START EXPLORING</button>
+    </div>
+    <div class="awards">
+      <span class="award-pill">W. Site of the Day</span>
+      <span class="award-pill">Lovie Gold Prize</span>
+      <span class="award-pill">Japan Typography Annual 2025</span>
+      <span class="award-pill">CSS Design Award</span>
+    </div>
+  </div>
+
+  <div id="viewport">
+    <div id="canvas-grid"></div>
+  </div>
+
+  <!-- Grid Mode HUD -->
+  <div class="grid-hud">
+    <button class="pill active" id="sort-desc">Newest → Oldest</button>
+    <button class="pill" id="sort-asc">Oldest → Newest</button>
+    <button class="pill" id="reset-pos">Center</button>
+    <button class="pill" id="glow-toggle" title="Toggle cursor hover glow">Glow: Off</button>
+  </div>
+
+  <!-- Gallery Mode Bottom Timeline + Controls (matches reference) -->
+  <div class="mini-timeline" id="mini-timeline"></div>
+  <div class="gallery-hud">
+    <div class="g-controls">
+      <button class="g-btn" id="g-prev" aria-label="Previous">← <span class="label">Previous</span></button>
+      <div class="g-select-wrap">
+        <button class="g-select-btn" id="g-select-btn">
+          <span id="g-select-title">Select</span>
+          <span>▾</span>
+        </button>
+        <div class="g-menu" id="g-menu"></div>
+      </div>
+      <button class="g-btn g-icon-btn" id="g-info" title="Toggle story (i)">i</button>
+      <a class="g-btn g-icon-btn" id="g-download" download title="Download high-res">↓</a>
+      <button class="g-btn" id="g-next" aria-label="Next"><span class="label">Next</span> →</button>
+    </div>
+  </div>
+
+  <script>
+    const DATA_URL = "/visual/_next/data/kIIAlV-LMaeuY8YsInpw1/en/journal.json";
+    const COLS = 8;
+
+    let entries = [];
+    let orderedList = [];
+    let cardNodes = [];
+    let sortMode = "desc";
+    let mode = "grid"; // "grid" | "gallery"
+    let activeIdx = 0;
+    let storyOpen = false;
+    // Continuous float-index carousel state for silky trackpad/wheel/drag motion
+    let galleryPos = 0;
+    let galleryTarget = 0;
+    let gallerySnapTimer = null;
+    let gDragging = false, gLastX = 0, gMoved = false;
+
+    // Inertia camera state for 3D wall
+    let camX = 0, camY = 0, velX = 0, velY = 0, targetX = 0, targetY = 0;
+    let mouseNX = 0, mouseNY = 0;
+    let dragging = false, lastX = 0, lastY = 0, moved = false;
+
+    const topPill = document.getElementById("top-pill");
+    const viewport = document.getElementById("viewport");
+    const grid = document.getElementById("canvas-grid");
+    const gMenu = document.getElementById("g-menu");
+    const gInfo = document.getElementById("g-info");
+    const gDownload = document.getElementById("g-download");
+    const gSelectTitle = document.getElementById("g-select-title");
+    const miniTimeline = document.getElementById("mini-timeline");
+
+    function getMetrics() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      // 3D wall: large edge-to-edge 3x4 cards (~3.2 across on desktop, ~1.5 on mobile)
+      const cw = vw < 640 ? Math.max(210, Math.round(vw * 0.62)) : Math.min(470, Math.max(320, Math.round(Math.min(vw * 0.275, vh * 0.52))));
+      const ch = Math.round(cw * 4 / 3);
+      const gap = Math.round(cw * 0.11);
+      // Gallery mode: tall centered card (~73vh)
+      const gh = Math.min(vh * 0.74, vw < 640 ? vw * 1.15 : vh * 0.74);
+      const gw = Math.round(gh * 3 / 4);
+      const gStep = gw + Math.max(22, Math.round(vw * 0.025));
+      return { cw, ch, cellX: cw + gap, cellY: ch + gap, gw, gh, gStep };
+    }
+
+    let M = getMetrics();
+    function applyMetricVars() {
+      document.documentElement.style.setProperty("--cw", M.cw + "px");
+      document.documentElement.style.setProperty("--ch", M.ch + "px");
+      document.documentElement.style.setProperty("--gw", M.gw + "px");
+      document.documentElement.style.setProperty("--gh", M.gh + "px");
+    }
+    applyMetricVars();
+
+    window.addEventListener("resize", () => {
+      M = getMetrics();
+      applyMetricVars();
+      const rows = Math.ceil(cardNodes.length / COLS);
+      cardNodes.forEach((n, i) => {
+        const col = i % COLS;
+        const row = Math.floor(i / COLS);
+        n.baseX = (col - (COLS - 1) / 2) * M.cellX;
+        n.baseY = (row - (rows - 1) / 2) * M.cellY;
+      });
+      if (mode === "gallery") layoutGallery();
+    });
+
+    function parseDate(item) {
+      const s = (item.srcSet && (item.srcSet.lowRes || item.srcSet.original)) || "";
+      const m = s.match(/(20\d{2}-\d{2})/);
+      return m ? m[1] : null;
+    }
+
+    function slugify(str) {
+      return (str || "work").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    // Dynamic ambient color from entry's `outline` hex (falls back to warm maroon/charcoal if dark)
+    function sampleColorToBg(imgEl, fallbackHex) {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 16; c.height = 16;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, 16, 16);
+        const data = ctx.getImageData(0, 0, 16, 16).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          r += data[i]; g += data[i+1]; b += data[i+2]; n++;
+        }
+        r = Math.round((r / n) * 0.28);
+        g = Math.round((g / n) * 0.24);
+        b = Math.round((b / n) * 0.24);
+        return `rgb(${r}, ${g}, ${b})`;
+      } catch (_) {
+        return fallbackHex || "#241418";
+      }
+    }
+
+    function setBackdropFor(idx) {
+      const item = orderedList[idx];
+      const node = cardNodes[idx];
+      if (!item || !node) return;
+      const img = node.imgEl;
+      if (img && img.complete && img.naturalWidth > 0) {
+        document.documentElement.style.setProperty("--active-bg", sampleColorToBg(img, item.outline));
+      } else {
+        document.documentElement.style.setProperty("--active-bg", item.outline || "#241418");
+      }
+    }
+
+    function updateGalleryHUD() {
+      const item = orderedList[activeIdx];
+      if (!item) return;
+      gSelectTitle.textContent = item.title;
+      gDownload.href = (item.srcSet && (item.srcSet.highRes || item.srcSet.lowRes)) || "#";
+      gDownload.download = slugify(item.title) + ".webp";
+      gInfo.textContent = storyOpen ? "×" : "i";
+      gInfo.classList.toggle("active", storyOpen);
+      history.replaceState(null, "", "#" + slugify(item.title));
+
+      // Menu active highlight
+      gMenu.querySelectorAll(".g-menu-item").forEach((el, i) => {
+        el.classList.toggle("active", i === activeIdx);
+      });
+
+      // Mini timeline window (5 dots centered around active)
+      miniTimeline.innerHTML = "";
+      const total = orderedList.length;
+      for (let off = -2; off <= 2; off++) {
+        const i = (activeIdx + off + total) % total;
+        const d = document.createElement("button");
+        d.className = "mt-dot" + (off === 0 ? " active" : "");
+        d.textContent = off === 0 ? String(i + 1) : "";
+        d.title = orderedList[i].title;
+        d.onclick = () => goToSlide(i);
+        miniTimeline.appendChild(d);
+      }
+    }
+
+    function wrapIdx(i, total) {
+      return ((i % total) + total) % total;
+    }
+
+    function shortestOffset(i, pos, total) {
+      let off = i - pos;
+      off = ((off + total / 2) % total + total) % total - total / 2;
+      return off;
+    }
+
+    function layoutGalleryFrame() {
+      const total = cardNodes.length;
+      if (!total) return;
+      for (let i = 0; i < total; i++) {
+        const n = cardNodes[i];
+        const off = shortestOffset(i, galleryPos, total);
+        const absOff = Math.abs(off);
+        const visible = absOff <= 2.6;
+        if (!visible) {
+          n.el.style.opacity = "0";
+          n.el.style.pointerEvents = "none";
+          continue;
+        }
+        const x = off * M.gStep;
+        const scale = Math.max(0.92, 1 - Math.min(absOff, 1) * 0.045);
+        n.el.style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0px) rotateY(0deg) rotateX(0deg) scale(${scale.toFixed(4)})`;
+        n.el.style.zIndex = String(100 - Math.round(absOff * 10));
+        const isCenter = i === activeIdx;
+        n.el.classList.toggle("story-open", isCenter && storyOpen);
+        n.el.style.pointerEvents = "auto";
+        n.el.style.opacity = isCenter ? "1" : (storyOpen ? "0.24" : String(Math.max(0.62, 0.96 - absOff * 0.14).toFixed(2)));
+      }
+    }
+
+    function layoutGallery() {
+      layoutGalleryFrame();
+      setBackdropFor(activeIdx);
+      updateGalleryHUD();
+    }
+
+    function syncActiveFromPos() {
+      const total = orderedList.length;
+      if (!total) return;
+      const nearest = wrapIdx(Math.round(galleryPos), total);
+      if (nearest !== activeIdx) {
+        activeIdx = nearest;
+        storyOpen = false;
+        setBackdropFor(activeIdx);
+        updateGalleryHUD();
+      }
+    }
+
+    function scheduleGallerySnap(delay = 140) {
+      clearTimeout(gallerySnapTimer);
+      gallerySnapTimer = setTimeout(() => {
+        galleryTarget = Math.round(galleryTarget);
+      }, delay);
+    }
+
+    function enterGallery(idx) {
+      mode = "gallery";
+      activeIdx = idx;
+      galleryPos = idx;
+      galleryTarget = idx;
+      storyOpen = false;
+      document.body.classList.add("exploring", "gallery-mode");
+      topPill.textContent = "← Back to Grid";
+      topPill.href = "javascript:void(0)";
+      layoutGallery();
+    }
+
+    function exitGallery() {
+      mode = "grid";
+      storyOpen = false;
+      clearTimeout(gallerySnapTimer);
+      gMenu.classList.remove("open");
+      document.body.classList.remove("gallery-mode");
+      document.documentElement.style.setProperty("--active-bg", "#12101c");
+      cardNodes.forEach(n => {
+        n.el.classList.remove("story-open");
+        n.el.style.pointerEvents = "auto";
+      });
+      topPill.textContent = "← Back to Visual";
+      topPill.href = "/visual/";
+      history.replaceState(null, "", window.location.pathname);
+    }
+
+    function goToSlide(idx) {
+      const total = orderedList.length;
+      if (!total) return;
+      clearTimeout(gallerySnapTimer);
+      const targetWrapped = wrapIdx(idx, total);
+      const delta = shortestOffset(targetWrapped, galleryTarget, total);
+      galleryTarget += delta;
+      activeIdx = targetWrapped;
+      storyOpen = false;
+      gMenu.classList.remove("open");
+      setBackdropFor(activeIdx);
+      updateGalleryHUD();
+    }
+
+    function toggleStory() {
+      if (mode !== "gallery") return;
+      storyOpen = !storyOpen;
+      layoutGallery();
+    }
+
+    function attachHoverTilt(card, hoverWrap) {
+      card.addEventListener("pointermove", (e) => {
+        if (mode !== "grid") return;
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width;
+        const ny = (e.clientY - r.top) / r.height;
+        hoverWrap.style.setProperty("--rx", `${((0.5 - ny) * 14).toFixed(2)}deg`);
+        hoverWrap.style.setProperty("--ry", `${((nx - 0.5) * 14).toFixed(2)}deg`);
+        hoverWrap.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
+        hoverWrap.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
+        hoverWrap.style.setProperty("--px", `${((0.5 - nx) * 12).toFixed(1)}px`);
+        hoverWrap.style.setProperty("--py", `${((0.5 - ny) * 12).toFixed(1)}px`);
+      });
+      card.addEventListener("pointerleave", () => {
+        hoverWrap.style.setProperty("--rx", "0deg");
+        hoverWrap.style.setProperty("--ry", "0deg");
+        hoverWrap.style.setProperty("--px", "0px");
+        hoverWrap.style.setProperty("--py", "0px");
+      });
+    }
+
+    function buildList() {
+      orderedList = entries.slice().sort((a, b) => {
+        const da = a._date || "0000-00";
+        const db = b._date || "0000-00";
+        if (da !== db) return sortMode === "desc" ? db.localeCompare(da) : da.localeCompare(db);
+        return sortMode === "desc" ? b.id - a.id : a.id - b.id;
+      });
+    }
+
+    function render() {
+      buildList();
+      grid.innerHTML = "";
+      gMenu.innerHTML = "";
+      cardNodes = [];
+      const rows = Math.ceil(orderedList.length / COLS);
+
+      orderedList.forEach((item, i) => {
+        const col = i % COLS;
+        const row = Math.floor(i / COLS);
+        const baseX = (col - (COLS - 1) / 2) * M.cellX;
+        const baseY = (row - (rows - 1) / 2) * M.cellY;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        const hoverWrap = document.createElement("div");
+        hoverWrap.className = "card-hover";
+        const inner = document.createElement("div");
+        inner.className = "card-inner";
+
+        const front = document.createElement("div");
+        front.className = "face front";
+        front.style.background = `radial-gradient(circle at 28% 22%, ${item.outline || "#1e1b26"}, #0c0b10 85%)`;
+
+        let imgEl = null;
+        if (item.srcSet && item.srcSet.lowRes) {
+          imgEl = document.createElement("img");
+          imgEl.className = "base";
+          imgEl.loading = "lazy";
+          imgEl.alt = item.title;
+          imgEl.src = item.srcSet.lowRes;
+          imgEl.onload = () => front.classList.add("has-img");
+          imgEl.onerror = () => imgEl.remove();
+          front.appendChild(imgEl);
+        }
+        if (item.overlay) {
+          const ov = document.createElement("img");
+          ov.className = "overlay";
+          ov.loading = "lazy";
+          ov.alt = "";
+          ov.src = item.overlay;
+          ov.onerror = () => ov.remove();
+          front.appendChild(ov);
+        }
+
+        const cap = document.createElement("div");
+        cap.className = "art-caption";
+        cap.innerHTML = `<div class="art-idx">#${String(item.id + 1).padStart(2, "0")}</div><div class="art-title">${item.title}</div><div class="art-date">${item._date || "Archive"}</div>`;
+        front.appendChild(cap);
+
+        const back = document.createElement("div");
+        back.className = "face back";
+        const paragraphs = (item.content || []).filter(b => b.p).map(b => `<p>${b.p}</p>`).join("");
+        back.innerHTML = `
+          <div class="b-meta">#${String(item.id + 1).padStart(2, "0")}${item._date ? " · " + item._date : ""}</div>
+          <h2>${item.title}</h2>
+          ${paragraphs || "<p>Add your painting or poster story notes in journal.json.</p>"}
+        `;
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        hoverWrap.appendChild(inner);
+        card.appendChild(hoverWrap);
+        attachHoverTilt(card, hoverWrap);
+
+        card.addEventListener("click", () => {
+          if (moved || gMoved) return;
+          if (mode === "grid") {
+            enterGallery(i);
+          } else if (i === activeIdx) {
+            toggleStory();
+          } else {
+            goToSlide(i);
+          }
+        });
+
+        grid.appendChild(card);
+        cardNodes.push({ el: card, imgEl, baseX, baseY });
+
+        // Dropdown menu entry
+        const mi = document.createElement("button");
+        mi.className = "g-menu-item";
+        mi.innerHTML = `<span>${item.title}</span><span style="opacity:.5">${item._date || ""}</span>`;
+        mi.onclick = () => goToSlide(i);
+        gMenu.appendChild(mi);
+      });
+
+      if (mode === "gallery") layoutGallery();
+    }
+
+    // 3D curved wall loop (softened curvature to prevent neighbor overlap!)
+    function tick() {
+      if (mode === "grid") {
+        if (!dragging) {
+          targetX += velX;
+          targetY += velY;
+          velX *= 0.92;
+          velY *= 0.92;
+        }
+        camX += (targetX - camX) * 0.14;
+        camY += (targetY - camY) * 0.14;
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const totalW = COLS * M.cellX;
+        const totalH = Math.ceil(cardNodes.length / COLS) * M.cellY;
+        const pX = mouseNX * 22;
+        const pY = mouseNY * 16;
+
+        for (let i = 0; i < cardNodes.length; i++) {
+          const n = cardNodes[i];
+          let x = ((n.baseX + camX + pX + totalW * 0.5) % totalW + totalW) % totalW - totalW * 0.5;
+          let y = ((n.baseY + camY + pY + totalH * 0.5) % totalH + totalH) % totalH - totalH * 0.5;
+
+          const nx = x / Math.max(vw * 0.62, 360);
+          const ny = y / Math.max(vh * 0.62, 360);
+          const distSq = nx * nx + ny * ny;
+
+          const rotY = nx * -19;
+          const rotX = ny * 14;
+          const z = -distSq * 155;
+          const scale = Math.max(0.8, 1 - distSq * 0.085);
+
+          n.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          n.el.style.opacity = document.body.classList.contains("exploring") ? "1" : "0.9";
+          n.el.style.zIndex = String(Math.round(1000 + z));
+        }
+      } else if (mode === "gallery") {
+        const diff = galleryTarget - galleryPos;
+        if (Math.abs(diff) > 0.0005) {
+          galleryPos += diff * (gDragging ? 0.34 : 0.14);
+        } else {
+          galleryPos = galleryTarget;
+        }
+        syncActiveFromPos();
+        layoutGalleryFrame();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Event wiring
+    topPill.addEventListener("click", (e) => {
+      if (mode === "gallery") { e.preventDefault(); exitGallery(); }
+    });
+    document.getElementById("start-btn").onclick = () => document.body.classList.add("exploring");
+    document.getElementById("g-prev").onclick = () => goToSlide(activeIdx - 1);
+    document.getElementById("g-next").onclick = () => goToSlide(activeIdx + 1);
+    gInfo.onclick = toggleStory;
+    document.getElementById("g-select-btn").onclick = (e) => { e.stopPropagation(); gMenu.classList.toggle("open"); };
+    document.addEventListener("click", (e) => { if (!e.target.closest(".g-select-wrap")) gMenu.classList.remove("open"); });
+
+    window.addEventListener("pointermove", (e) => {
+      mouseNX = (e.clientX / window.innerWidth - 0.5) * -1;
+      mouseNY = (e.clientY / window.innerHeight - 0.5) * -1;
+      if (mode === "gallery" && gDragging) {
+        const dx = e.clientX - gLastX;
+        if (Math.abs(dx) > 4) gMoved = true;
+        galleryTarget -= dx / Math.max(M.gStep, 220);
+        gLastX = e.clientX;
+        return;
+      }
+      if (!dragging || mode !== "grid") return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      targetX += dx * 1.1; targetY += dy * 1.1;
+      velX = dx * 0.88; velY = dy * 0.88;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    viewport.addEventListener("pointerdown", (e) => {
+      if (!document.body.classList.contains("exploring")) return;
+      if (mode === "gallery") {
+        if (e.target.closest(".gallery-hud") || e.target.closest(".mini-timeline") || e.target.closest(".top-pill")) return;
+        gDragging = true; gMoved = false; gLastX = e.clientX;
+        clearTimeout(gallerySnapTimer);
+        viewport.classList.add("dragging");
+        return;
+      }
+      dragging = true; moved = false; velX = 0; velY = 0;
+      lastX = e.clientX; lastY = e.clientY;
+      viewport.classList.add("dragging");
+    });
+    window.addEventListener("pointerup", () => {
+      if (gDragging) {
+        gDragging = false;
+        scheduleGallerySnap(20);
+      }
+      dragging = false; viewport.classList.remove("dragging");
+      setTimeout(() => { moved = false; gMoved = false; }, 25);
+    });
+
+    viewport.addEventListener("wheel", (e) => {
+      if (!document.body.classList.contains("exploring")) return;
+      e.preventDefault();
+      if (mode === "grid") {
+        targetX -= e.deltaX * 1.1; targetY -= e.deltaY * 1.1;
+        velX = -e.deltaX * 0.2; velY = -e.deltaY * 0.2;
+      } else if (mode === "gallery") {
+        // Silky 1:1 continuous horizontal scroll (works with both trackpad deltaX and mouse-wheel deltaY)
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const unit = e.deltaMode === 1 ? 32 : (e.deltaMode === 2 ? window.innerHeight : 1);
+        galleryTarget += (d * unit) / Math.max(M.gStep, 220) * 1.15;
+        scheduleGallerySnap(150);
+      }
+    }, { passive: false });
+
+    // Green entry transition dismiss
+    const entryEl = document.getElementById("entry-transition");
+    const dismissEntry = () => {
+      if (!entryEl || entryEl.classList.contains("done")) return;
+      entryEl.classList.add("done");
+      setTimeout(() => entryEl.remove(), 800);
+    };
+    if (entryEl) {
+      entryEl.addEventListener("click", dismissEntry);
+      setTimeout(dismissEntry, 1150);
+    }
+
+    // Cursor hover glow toggle (Off -> Soft -> Full)
+    const GLOW_MODES = ["off", "soft", "full"];
+    const GLOW_LABELS = { off: "Glow: Off", soft: "Glow: Soft", full: "Glow: Full" };
+    const glowBtn = document.getElementById("glow-toggle");
+    function setGlowMode(next) {
+      const m = GLOW_MODES.includes(next) ? next : "off";
+      document.body.setAttribute("data-glow", m);
+      if (glowBtn) {
+        glowBtn.textContent = GLOW_LABELS[m];
+        glowBtn.classList.toggle("active", m !== "off");
+      }
+      try { localStorage.setItem("journal_glow_mode", m); } catch (_) {}
+    }
+    try {
+      setGlowMode(localStorage.getItem("journal_glow_mode") || "off");
+    } catch (_) {
+      setGlowMode("off");
+    }
+    if (glowBtn) {
+      glowBtn.onclick = () => {
+        const cur = document.body.getAttribute("data-glow") || "off";
+        setGlowMode(GLOW_MODES[(GLOW_MODES.indexOf(cur) + 1) % GLOW_MODES.length]);
+      };
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (!document.body.classList.contains("exploring")) return;
+      if (mode === "gallery") {
+        if (e.key === "ArrowLeft") goToSlide(activeIdx - 1);
+        else if (e.key === "ArrowRight") goToSlide(activeIdx + 1);
+        else if (e.key === "i" || e.key === "I" || e.key === " ") { e.preventDefault(); toggleStory(); }
+        else if (e.key === "Escape") exitGallery();
+      } else {
+        const step = 260;
+        if (e.key === "ArrowLeft") targetX += step;
+        else if (e.key === "ArrowRight") targetX -= step;
+        else if (e.key === "ArrowUp") targetY += step;
+        else if (e.key === "ArrowDown") targetY -= step;
+      }
+    });
+
+    document.getElementById("sort-desc").onclick = () => {
+      sortMode = "desc";
+      document.getElementById("sort-desc").classList.add("active");
+      document.getElementById("sort-asc").classList.remove("active");
+      render();
+    };
+    document.getElementById("sort-asc").onclick = () => {
+      sortMode = "asc";
+      document.getElementById("sort-asc").classList.add("active");
+      document.getElementById("sort-desc").classList.remove("active");
+      render();
+    };
+    document.getElementById("reset-pos").onclick = () => { targetX = 0; targetY = 0; velX = 0; velY = 0; };
+
+    fetch(DATA_URL)
+      .then(r => r.json())
+      .then(d => {
+        entries = (d.pageProps && d.pageProps.images || []).map(im => ({ ...im, _date: parseDate(im) }));
+        render();
+        requestAnimationFrame(tick);
+        // Deep-link hash support (#slug)
+        if (window.location.hash.length > 1) {
+          const targetSlug = window.location.hash.slice(1).toLowerCase();
+          const found = orderedList.findIndex(it => slugify(it.title) === targetSlug);
+          if (found >= 0) enterGallery(found);
+        }
+      });
+  </script>
+</body>
+</html>

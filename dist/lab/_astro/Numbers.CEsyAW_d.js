@@ -1,0 +1,1 @@
+var e=class{constructor(e){this.nums=e.querySelectorAll(`.num_item`),this.init(),this.resize()}init(){let e=[...this.nums].map(e=>e.querySelector(`.num_dot`).getBoundingClientRect().top.toFixed(0));this.nums.forEach((t,n)=>t.querySelector(`.num_text`).innerHTML=e[n])}resize(){window.addEventListener(`resize`,()=>{this.init()})}};export{e as default};

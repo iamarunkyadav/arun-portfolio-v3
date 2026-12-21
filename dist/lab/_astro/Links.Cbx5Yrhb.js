@@ -1,0 +1,1 @@
+import{t as e}from"./ButtonHover.xCtL2yQV.js";import{t}from"./CopyMail.CaaL689v.js";var n=class{constructor(n){this.main=n,this.links=this.main.querySelectorAll(`.footer_link, .footer_copy`),this.links.forEach(t=>e(t)),this.copyMail=this.main.querySelector(`[copy-mail]`),this.copy=new t(this.copyMail)}};export{n as default};

@@ -1,0 +1,1 @@
+var e=class{constructor(){let e=window.innerHeight;document.documentElement.style.setProperty(`--vh`,`${e}`),window.addEventListener(`resize`,()=>{let e=window.innerHeight;document.documentElement.style.setProperty(`--vh`,`${e}`)})}};export{e as default};
