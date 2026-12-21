@@ -70,7 +70,7 @@
       "scope": "product/index.html",
       "selector": "h1.hero-h1 .hero-word-mask:nth-of-type(1) .hero-word",
       "action": "set_inner_html",
-      "value": "A<em data-astro-cid-glgfkru5>ru</em>n K."
+      "value": "A<em data-astro-cid-glgfkru5>ru</em>n Kumar"
     },
     {
       "id": "product-hero-word-2",
