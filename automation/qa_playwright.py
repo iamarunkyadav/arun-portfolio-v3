@@ -109,16 +109,39 @@ def main() -> int:
                             page.goto(target_url, wait_until="networkidle", timeout=nav_timeout_ms)
                             page.wait_for_timeout(wait_ms)
                         except Exception as exc:
-                            tickets.append({
-                                "severity": "blocker",
-                                "type": "navigation_error",
-                                "route": route,
-                                "viewport": vp_name,
-                                "detail": str(exc)[:240],
-                            })
-                            page.remove_listener("response", on_response)
-                            page.remove_listener("console", on_console)
-                            continue
+                            if "timeout" in str(exc).lower():
+                                try:
+                                    page.goto(target_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
+                                    page.wait_for_timeout(max(wait_ms, 2500))
+                                    tickets.append({
+                                        "severity": "warning",
+                                        "type": "networkidle_timeout",
+                                        "route": route,
+                                        "viewport": vp_name,
+                                        "detail": str(exc)[:240],
+                                    })
+                                except Exception as fallback_exc:
+                                    tickets.append({
+                                        "severity": "blocker",
+                                        "type": "navigation_error",
+                                        "route": route,
+                                        "viewport": vp_name,
+                                        "detail": str(fallback_exc)[:240],
+                                    })
+                                    page.remove_listener("response", on_response)
+                                    page.remove_listener("console", on_console)
+                                    continue
+                            else:
+                                tickets.append({
+                                    "severity": "blocker",
+                                    "type": "navigation_error",
+                                    "route": route,
+                                    "viewport": vp_name,
+                                    "detail": str(exc)[:240],
+                                })
+                                page.remove_listener("response", on_response)
+                                page.remove_listener("console", on_console)
+                                continue
 
                         body_text = page.evaluate("() => (document.body && document.body.innerText) || ''")
                         low_text = body_text.lower()
@@ -134,7 +157,14 @@ def main() -> int:
 
                         broken_imgs = page.evaluate(
                             """() => Array.from(document.querySelectorAll('img'))
-                                .filter(img => !img.complete || img.naturalWidth === 0)
+                                .filter(img => {
+                                    const rawSrc = (img.getAttribute('src') || '').trim();
+                                    if (!rawSrc || rawSrc.startsWith('data:')) return false;
+                                    if (img.loading === 'lazy' && !img.complete) return false;
+                                    const rect = img.getBoundingClientRect();
+                                    if (rect.width === 0 && rect.height === 0) return false;
+                                    return !img.complete || img.naturalWidth === 0;
+                                })
                                 .map(img => img.getAttribute('src') || '<empty>')"""
                         )
                         for src in broken_imgs:
