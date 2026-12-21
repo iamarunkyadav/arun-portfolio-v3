@@ -81,8 +81,9 @@
     "model-1.B_txL4GN.glb"
   ],
   "qa": {
-    "wait_after_networkidle_ms": 1200,
-    "navigation_timeout_ms": 30000,
+    "wait_after_networkidle_ms": 600,
+    "wait_after_heavy_route_ms": 1200,
+    "navigation_timeout_ms": 10000,
     "overflow_tolerance_px": 2,
     "screenshots_dir": "automation/reports/screenshots",
     "tickets_path": "automation/state/tickets.json"

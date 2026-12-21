@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """
-Real-DOM Playwright QA across all 24 routes and 3 viewports.
+Real-DOM Playwright QA across all 24 routes and 3 viewports (fast mode).
 - Serves dist/ using an in-process ThreadingHTTPServer (shut down cleanly in finally:).
-- Waits for networkidle + 1200ms so Next.js/Astro hydration completes.
+- Uses domcontentloaded + settle on heavy WebGL/video routes so pages never stall
+  waiting 30s for networkidle or reload twice.
 - Checks:
   - Blocker: forbidden_terms in rendered document.body.innerText
-  - Blocker: broken images (!img.complete || img.naturalWidth === 0)
-  - Blocker: HTTP >= 400 responses (downgrades optional_404s like 2 missing .glb files to warning)
+  - Blocker: broken visible non-lazy, non-data-URI images
+  - Blocker: HTTP >= 400 responses (downgrades optional_404s to warning)
   - Warning: horizontal overflow (scrollWidth > innerWidth + 2)
   - Warning: console errors
-- Writes screenshots to automation/reports/screenshots/ and tickets to automation/state/tickets.json.
+- Saves screenshots on failures (or laptop viewport) to automation/reports/screenshots/.
+- Writes structured tickets to automation/state/tickets.json.
 - Exits non-zero if any blocker exists so deploy_guard.py aborts before production.
 """
 
@@ -22,6 +24,7 @@ import json
 import socketserver
 import sys
 import threading
+import time
 from pathlib import Path
 from typing import Any
 
@@ -57,7 +60,12 @@ def is_optional_404(url: str, optional_404s: list[str]) -> bool:
     return any(item in url for item in optional_404s)
 
 
+def is_heavy_media_route(route: str) -> bool:
+    return route.startswith("/lab") or route.startswith("/visual")
+
+
 def main() -> int:
+    t0 = time.monotonic()
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     dist_dir = REPO_ROOT / cfg["dist_dir"]
     routes: list[str] = cfg["routes"]
@@ -65,8 +73,9 @@ def main() -> int:
     forbidden_terms: list[str] = [t.lower() for t in cfg.get("forbidden_terms", [])]
     optional_404s: list[str] = cfg.get("optional_404s", [])
     qa_cfg = cfg["qa"]
-    wait_ms = int(qa_cfg.get("wait_after_networkidle_ms", 1200))
-    nav_timeout_ms = int(qa_cfg.get("navigation_timeout_ms", 30000))
+    wait_ms = int(qa_cfg.get("wait_after_networkidle_ms", 600))
+    heavy_wait_ms = int(qa_cfg.get("wait_after_heavy_route_ms", 1200))
+    nav_timeout_ms = int(qa_cfg.get("navigation_timeout_ms", 10000))
     overflow_tol = int(qa_cfg.get("overflow_tolerance_px", 2))
 
     screenshots_dir = REPO_ROOT / qa_cfg["screenshots_dir"]
@@ -86,12 +95,14 @@ def main() -> int:
             try:
                 for vp in viewports:
                     vp_name = vp["name"]
+                    vp_t0 = time.monotonic()
                     context = browser.new_context(viewport={"width": vp["width"], "height": vp["height"]})
                     page = context.new_page()
 
                     for route in routes:
                         net_errors: list[tuple[str, int]] = []
                         console_errors: list[str] = []
+                        route_has_blocker = False
 
                         def on_response(resp, _net=net_errors):
                             if resp.status >= 400:
@@ -106,47 +117,29 @@ def main() -> int:
 
                         target_url = base_url + route
                         try:
-                            page.goto(target_url, wait_until="networkidle", timeout=nav_timeout_ms)
-                            page.wait_for_timeout(wait_ms)
-                        except Exception as exc:
-                            if "timeout" in str(exc).lower():
-                                try:
-                                    page.goto(target_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
-                                    page.wait_for_timeout(max(wait_ms, 2500))
-                                    tickets.append({
-                                        "severity": "warning",
-                                        "type": "networkidle_timeout",
-                                        "route": route,
-                                        "viewport": vp_name,
-                                        "detail": str(exc)[:240],
-                                    })
-                                except Exception as fallback_exc:
-                                    tickets.append({
-                                        "severity": "blocker",
-                                        "type": "navigation_error",
-                                        "route": route,
-                                        "viewport": vp_name,
-                                        "detail": str(fallback_exc)[:240],
-                                    })
-                                    page.remove_listener("response", on_response)
-                                    page.remove_listener("console", on_console)
-                                    continue
+                            if is_heavy_media_route(route):
+                                page.goto(target_url, wait_until="domcontentloaded", timeout=nav_timeout_ms)
+                                page.wait_for_timeout(heavy_wait_ms)
                             else:
-                                tickets.append({
-                                    "severity": "blocker",
-                                    "type": "navigation_error",
-                                    "route": route,
-                                    "viewport": vp_name,
-                                    "detail": str(exc)[:240],
-                                })
-                                page.remove_listener("response", on_response)
-                                page.remove_listener("console", on_console)
-                                continue
+                                page.goto(target_url, wait_until="load", timeout=nav_timeout_ms)
+                                page.wait_for_timeout(wait_ms)
+                        except Exception as exc:
+                            tickets.append({
+                                "severity": "blocker",
+                                "type": "navigation_error",
+                                "route": route,
+                                "viewport": vp_name,
+                                "detail": str(exc)[:240],
+                            })
+                            page.remove_listener("response", on_response)
+                            page.remove_listener("console", on_console)
+                            continue
 
                         body_text = page.evaluate("() => (document.body && document.body.innerText) || ''")
                         low_text = body_text.lower()
                         for term in forbidden_terms:
                             if term in low_text:
+                                route_has_blocker = True
                                 tickets.append({
                                     "severity": "blocker",
                                     "type": "forbidden_term",
@@ -168,6 +161,7 @@ def main() -> int:
                                 .map(img => img.getAttribute('src') || '<empty>')"""
                         )
                         for src in broken_imgs:
+                            route_has_blocker = True
                             tickets.append({
                                 "severity": "blocker",
                                 "type": "broken_image",
@@ -178,6 +172,8 @@ def main() -> int:
 
                         for url, status in net_errors:
                             sev = "warning" if is_optional_404(url, optional_404s) else "blocker"
+                            if sev == "blocker":
+                                route_has_blocker = True
                             tickets.append({
                                 "severity": sev,
                                 "type": "http_error",
@@ -208,13 +204,15 @@ def main() -> int:
                                 "detail": cerr,
                             })
 
-                        shot_name = f"{slug_for_route(route)}__{vp_name}.png"
-                        page.screenshot(path=str(screenshots_dir / shot_name), full_page=False)
+                        if route_has_blocker or vp_name == "laptop":
+                            shot_name = f"{slug_for_route(route)}__{vp_name}.png"
+                            page.screenshot(path=str(screenshots_dir / shot_name), full_page=False)
 
                         page.remove_listener("response", on_response)
                         page.remove_listener("console", on_console)
 
                     context.close()
+                    print(f"  - viewport '{vp_name}' finished in {time.monotonic() - vp_t0:.1f}s", flush=True)
             finally:
                 browser.close()
     finally:
@@ -224,10 +222,12 @@ def main() -> int:
 
     blockers = [t for t in tickets if t["severity"] == "blocker"]
     warnings = [t for t in tickets if t["severity"] == "warning"]
+    elapsed = time.monotonic() - t0
 
     report = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "generated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "elapsed_seconds": round(elapsed, 1),
         "routes_tested": len(routes),
         "viewports_tested": [v["name"] for v in viewports],
         "blocker_count": len(blockers),
@@ -237,8 +237,9 @@ def main() -> int:
     tickets_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(
-        f"Playwright QA complete: routes={len(routes)} viewports={len(viewports)} "
-        f"blockers={len(blockers)} warnings={len(warnings)}"
+        f"Playwright QA complete in {elapsed:.1f}s: routes={len(routes)} viewports={len(viewports)} "
+        f"blockers={len(blockers)} warnings={len(warnings)}",
+        flush=True,
     )
     return 1 if blockers else 0
 
