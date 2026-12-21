@@ -273,3 +273,87 @@ Videos, tiny utility files (`< 5 KB`), masks, favicons, icons, overlays, and log
 | `VISUAL-IMG-155` | `visual` | `journal-41_w600.webp` | `visual/min/artworks/sample/journal-65_w600.webp` | 75,638 B |
 | `VISUAL-IMG-156` | `visual` | `journal-59_w600.webp` | `visual/min/artworks/sample/journal-66_w1050.webp` | 65,050 B |
 | `VISUAL-IMG-157` | `visual` | `journal-05_w600.webp` | `visual/min/artworks/sample/journal-66_w600.webp` | 97,940 B |
+
+
+## Product Site (`dist/product/`) - Sanity CDN Raster Images
+
+- **Unique raster images replaced:** 73 (`PROD-IMG-001`..`PROD-IMG-073`)
+- **Total URL occurrences rewritten:** 296 across 12 files
+- **Local target directory:** `dist/product/replaced-images/`
+- **Videos preserved:** 34 `cdn.sanity.io` `.mp4`/`.webm` files left untouched
+
+| Code ID | Original Sanity Asset | Replaced With | Source Sample Image | Files Updated |
+| :--- | :--- | :--- | :--- | :--- |
+| `PROD-IMG-001` | `04d2ff73383d5c040ce1c23dd70d327e7680c7c2-724x543.jpg` | `/product/replaced-images/prod-img-001.webp` | `journal-35_w600.webp` | 1 |
+| `PROD-IMG-002` | `050ad408099c3daf0db537350ddbe10ce25dec99-3000x2400.jpg` | `/product/replaced-images/prod-img-002.webp` | `journal-44_w600.webp` | 2 |
+| `PROD-IMG-003` | `057e4536b2ff6bc53a724a71205e486eec3fbe28-1200x1200.webp` | `/product/replaced-images/prod-img-003.webp` | `journal-02_w600.webp` | 1 |
+| `PROD-IMG-004` | `0669f71c5caa439b7617a030de483a61093f2614-960x640.avif` | `/product/replaced-images/prod-img-004.webp` | `journal-09_w600.webp` | 1 |
+| `PROD-IMG-005` | `0af498df8e2614a867c1a5b3de686fefd75ed677-960x960.avif` | `/product/replaced-images/prod-img-005.webp` | `journal-42_w600.webp` | 1 |
+| `PROD-IMG-006` | `13a1aadabe663002c6a638ec5bdbd6cb11ecf7c6-960x640.avif` | `/product/replaced-images/prod-img-006.webp` | `journal-04_w600.webp` | 1 |
+| `PROD-IMG-007` | `147bb83bb5217cb9b5b87eb44c28f1c34a32a7b6-1440x735.png` | `/product/replaced-images/prod-img-007.webp` | `journal-22_w600.webp` | 1 |
+| `PROD-IMG-008` | `1cea96639a05728b663b59fccee7a25c4bb32980-1440x960.jpg` | `/product/replaced-images/prod-img-008.webp` | `journal-43_w600.webp` | 1 |
+| `PROD-IMG-009` | `1d131bab4f426dd9aee1be1ea5be0b23ae4f2357-960x640.avif` | `/product/replaced-images/prod-img-009.webp` | `journal-48_w600.webp` | 1 |
+| `PROD-IMG-010` | `223c77e9056b130e2b85f5761faa770ee9a52368-960x640.avif` | `/product/replaced-images/prod-img-010.webp` | `journal-46_w600.webp` | 1 |
+| `PROD-IMG-011` | `245c0fc7a2c0f4b52669bf3b1748609b919c3473-1200x630.jpg` | `/product/replaced-images/prod-img-011.webp` | `journal-20_w600.webp` | 1 |
+| `PROD-IMG-012` | `25e61eebd8c436698d90d6fcf585d18a6dceff5f-960x960.avif` | `/product/replaced-images/prod-img-012.webp` | `journal-28_w600.webp` | 1 |
+| `PROD-IMG-013` | `298923bfebd45866578e3144cf683405441c32bf-720x480.webp` | `/product/replaced-images/prod-img-013.webp` | `journal-31_w600.webp` | 1 |
+| `PROD-IMG-014` | `2bf0f74f0da21f0be8faf7984adeec580fda6b7a-1195x896.webp` | `/product/replaced-images/prod-img-014.webp` | `journal-55_w600.webp` | 1 |
+| `PROD-IMG-015` | `3d2b0119c7c2558babe2e4fb634a8298e14fa876-960x960.avif` | `/product/replaced-images/prod-img-015.webp` | `journal-60_w600.webp` | 1 |
+| `PROD-IMG-016` | `415772f07f07f9eef5a0019a72033f6c53a2df52-2000x1499.jpg` | `/product/replaced-images/prod-img-016.webp` | `journal-05_w600.webp` | 1 |
+| `PROD-IMG-017` | `4382e17c050cc9284dc417c96ba192c51f1d0346-960x960.avif` | `/product/replaced-images/prod-img-017.webp` | `journal-62_w600.webp` | 1 |
+| `PROD-IMG-018` | `4637ff76d3bdbae13edc2bc23c389ffc1dbda67b-240x240.png` | `/product/replaced-images/prod-img-018.webp` | `journal-65_w600.webp` | 1 |
+| `PROD-IMG-019` | `4d2ecb4853bb6794dfe18654ebf0bf92ef7a1121-507x506.jpg` | `/product/replaced-images/prod-img-019.webp` | `journal-10_w600.webp` | 1 |
+| `PROD-IMG-020` | `4ece2ec32faba99386a31311c01f04d359da438c-3000x2400.jpg` | `/product/replaced-images/prod-img-020.webp` | `journal-25_w600.webp` | 2 |
+| `PROD-IMG-021` | `50eb9f1a51287ee162d95d35c05ded581afc5c85-1400x928.jpg` | `/product/replaced-images/prod-img-021.webp` | `journal-18_w600.webp` | 1 |
+| `PROD-IMG-022` | `537c67d899c743768e64fd3d4705ea13c9b4573f-2380x1760.jpg` | `/product/replaced-images/prod-img-022.webp` | `journal-63_w600.webp` | 1 |
+| `PROD-IMG-023` | `551d253eb458b6868b3ea2d7ed99d9560586dea9-1440x960.jpg` | `/product/replaced-images/prod-img-023.webp` | `journal-11_w600.webp` | 1 |
+| `PROD-IMG-024` | `55a93095b1eca97162aae768c7bfcc0d0276d39f-1440x960.png` | `/product/replaced-images/prod-img-024.webp` | `journal-03_w600.webp` | 1 |
+| `PROD-IMG-025` | `56d0b2f3d4c406526407c47a0cfef5fea43c7565-720x720.webp` | `/product/replaced-images/prod-img-025.webp` | `journal-54_w600.webp` | 1 |
+| `PROD-IMG-026` | `59039128196a511279d001c269ce1d2d7848d5d3-960x540.avif` | `/product/replaced-images/prod-img-026.webp` | `journal-33_w600.webp` | 1 |
+| `PROD-IMG-027` | `5cd6862af0b0d4a84ce50cf2778ba147a9b9e1da-1440x960.jpg` | `/product/replaced-images/prod-img-027.webp` | `journal-24_w600.webp` | 1 |
+| `PROD-IMG-028` | `5f6d63ab45215f1779776faa3db4b22d46585cec-3000x2400.jpg` | `/product/replaced-images/prod-img-028.webp` | `journal-13_w600.webp` | 2 |
+| `PROD-IMG-029` | `633c684d67573e13d6ddc362afe27184b84f3a95-1440x980.jpg` | `/product/replaced-images/prod-img-029.webp` | `journal-34_w600.webp` | 1 |
+| `PROD-IMG-030` | `649353d61c8886edd08f7aba4f0e28223cf9c03f-1200x630.jpg` | `/product/replaced-images/prod-img-030.webp` | `journal-12_w600.webp` | 1 |
+| `PROD-IMG-031` | `6690078dee1d6c7796511e5765fcfcad0c398f1a-1440x1440.jpg` | `/product/replaced-images/prod-img-031.webp` | `journal-30_w600.webp` | 1 |
+| `PROD-IMG-032` | `67f4d75f356c6fe1fb3f0d461b0c16f0ef1b974b-1000x1000.jpg` | `/product/replaced-images/prod-img-032.webp` | `journal-23_w600.webp` | 1 |
+| `PROD-IMG-033` | `6963abaa1879a84f49a6521bdcde31e1ccf4d0f8-960x640.avif` | `/product/replaced-images/prod-img-033.webp` | `journal-17_w600.webp` | 1 |
+| `PROD-IMG-034` | `698ea7a3423dbb03e6911452aa0036e3d500a85e-1440x960.png` | `/product/replaced-images/prod-img-034.webp` | `journal-26_w600.webp` | 1 |
+| `PROD-IMG-035` | `6fc1198a9e2336e91cc7dbcb0880b4d17bacf09a-960x720.webp` | `/product/replaced-images/prod-img-035.webp` | `journal-64_w600.webp` | 1 |
+| `PROD-IMG-036` | `74d9af28227fba9cbbed500f98ebe6ea3db97175-1200x630.jpg` | `/product/replaced-images/prod-img-036.webp` | `journal-21_w600.webp` | 4 |
+| `PROD-IMG-037` | `75b738d712d3c42b4abdcfe19cce8f29a64dc311-1200x630.jpg` | `/product/replaced-images/prod-img-037.webp` | `journal-56_w600.webp` | 1 |
+| `PROD-IMG-038` | `76fe4cf72c56638bb6da8ccf499f7a23601bb074-1600x1066.jpg` | `/product/replaced-images/prod-img-038.webp` | `journal-45_w600.webp` | 2 |
+| `PROD-IMG-039` | `79d8023cf4c1611cbda36da1f448bf2b71d1bba0-1000x1000.jpg` | `/product/replaced-images/prod-img-039.webp` | `journal-53_w600.webp` | 1 |
+| `PROD-IMG-040` | `7b189ac44d5e9e0460c87d10130c0def8ccea5ce-1440x900.webp` | `/product/replaced-images/prod-img-040.webp` | `journal-07_w600.webp` | 1 |
+| `PROD-IMG-041` | `7fc11dbd9d7dcacd8fd36360e6b1227cfb2e7196-1254x1254.webp` | `/product/replaced-images/prod-img-041.webp` | `journal-19_w600.webp` | 1 |
+| `PROD-IMG-042` | `86aae0eb3e86275df3d36e3d3acb06e47ecc3c1e-1440x860.webp` | `/product/replaced-images/prod-img-042.webp` | `journal-08_w600.webp` | 1 |
+| `PROD-IMG-043` | `88d862fb8ac650fca93fbe9cfc581fb28be60d4a-600x600.jpg` | `/product/replaced-images/prod-img-043.webp` | `journal-06_w600.webp` | 1 |
+| `PROD-IMG-044` | `8f2cefee3d423088208a8c9f8c2609fda61b32cb-3000x1480.png` | `/product/replaced-images/prod-img-044.webp` | `journal-59_w600.webp` | 1 |
+| `PROD-IMG-045` | `9035862a5d12fdb1d46a85835796a5f3c7433a75-1200x630.jpg` | `/product/replaced-images/prod-img-045.webp` | `journal-01_w600.webp` | 1 |
+| `PROD-IMG-046` | `90ca82b76fb72e2a2e46128c31b267a9137f2650-960x640.avif` | `/product/replaced-images/prod-img-046.webp` | `journal-66_w600.webp` | 1 |
+| `PROD-IMG-047` | `95b50a9919523af57e527b326e3c03560e456a85-1440x735.png` | `/product/replaced-images/prod-img-047.webp` | `journal-29_w600.webp` | 1 |
+| `PROD-IMG-048` | `a08bd31403ef4edf30a54e5543667afea8332b19-1440x1243.webp` | `/product/replaced-images/prod-img-048.webp` | `journal-38_w600.webp` | 1 |
+| `PROD-IMG-049` | `a2bb01b7503392182e68ad382ee593505862d088-960x640.avif` | `/product/replaced-images/prod-img-049.webp` | `journal-49_w600.webp` | 2 |
+| `PROD-IMG-050` | `a3d04ad8b1b366415987361fd5565867dba268d5-800x800.jpg` | `/product/replaced-images/prod-img-050.webp` | `journal-32_w600.webp` | 1 |
+| `PROD-IMG-051` | `a828273828d9aa6bdf2a1bb7d52ae14ff3c1a220-2880x1920.webp` | `/product/replaced-images/prod-img-051.webp` | `journal-52_w600.webp` | 1 |
+| `PROD-IMG-052` | `ada9740e5ff4405bab437c2c2b3e650fa50f32b9-1440x960.jpg` | `/product/replaced-images/prod-img-052.webp` | `journal-50_w600.webp` | 1 |
+| `PROD-IMG-053` | `ae974f9cd7b0c7b7ec3c9a0be8db45e26b0ced2a-1440x960.jpg` | `/product/replaced-images/prod-img-053.webp` | `journal-47_w600.webp` | 1 |
+| `PROD-IMG-054` | `af6f942471deb9642e8977052db95e943a58b965-1920x1280.webp` | `/product/replaced-images/prod-img-054.webp` | `journal-61_w600.webp` | 1 |
+| `PROD-IMG-055` | `b324806a18e8e6eaa512d10a1597d6523effd4d0-1448x1086.jpg` | `/product/replaced-images/prod-img-055.webp` | `journal-37_w600.webp` | 1 |
+| `PROD-IMG-056` | `b4862240291550d71dfc7769059c085e752111c7-1440x960.jpg` | `/product/replaced-images/prod-img-056.webp` | `journal-51_w600.webp` | 1 |
+| `PROD-IMG-057` | `b873c283f1778386ea4291a3cd4bab2439b09239-960x960.avif` | `/product/replaced-images/prod-img-057.webp` | `journal-27_w600.webp` | 1 |
+| `PROD-IMG-058` | `bcc15b86a0f0d1f17babaa2da1e13a7a1e277c71-1000x1000.jpg` | `/product/replaced-images/prod-img-058.webp` | `journal-36_w600.webp` | 1 |
+| `PROD-IMG-059` | `bccdcb81b101fac0af182c86e637fcb8139ad5ae-1440x735.png` | `/product/replaced-images/prod-img-059.webp` | `journal-40_w600.webp` | 1 |
+| `PROD-IMG-060` | `c113ec2ec9ef0f02e1395ce736a9c7804a6564a3-1440x960.jpg` | `/product/replaced-images/prod-img-060.webp` | `journal-39_w600.webp` | 1 |
+| `PROD-IMG-061` | `c30b024c25a23e7885c578e4c224ef6f1d2bda9b-1440x960.jpg` | `/product/replaced-images/prod-img-061.webp` | `journal-58_w600.webp` | 1 |
+| `PROD-IMG-062` | `c772ae778706275a821292f2f9f124f852d8a0a3-3000x2400.jpg` | `/product/replaced-images/prod-img-062.webp` | `journal-15_w600.webp` | 2 |
+| `PROD-IMG-063` | `ce7c6ab56cec398a32725a35cf8799d90fe5514c-3000x1575.jpg` | `/product/replaced-images/prod-img-063.webp` | `journal-57_w600.webp` | 1 |
+| `PROD-IMG-064` | `da43184ce53a43c02b736bd393b43abd0097b846-1440x960.jpg` | `/product/replaced-images/prod-img-064.webp` | `journal-14_w600.webp` | 1 |
+| `PROD-IMG-065` | `ddfed9e7ce1ad1dda18944707dc5cc979b708acc-1440x735.png` | `/product/replaced-images/prod-img-065.webp` | `journal-41_w600.webp` | 1 |
+| `PROD-IMG-066` | `e6fb6fc3a6f4967b8a22fbcd5fff0addc1ac4e4d-1620x1080.webp` | `/product/replaced-images/prod-img-066.webp` | `journal-16_w600.webp` | 2 |
+| `PROD-IMG-067` | `e88b6d1f009d4825d893998ee8db365fff04b012-1754x1082.webp` | `/product/replaced-images/prod-img-067.webp` | `journal-35_w600.webp` | 1 |
+| `PROD-IMG-068` | `ea951d2484549d5aab61dc971a8973e522917984-960x960.avif` | `/product/replaced-images/prod-img-068.webp` | `journal-44_w600.webp` | 1 |
+| `PROD-IMG-069` | `ed1c623cfc59111203fa3e17a61cb27957bb184c-1440x860.webp` | `/product/replaced-images/prod-img-069.webp` | `journal-02_w600.webp` | 1 |
+| `PROD-IMG-070` | `f15aa5fb2ee71908c3195b07054a430f2f4c7133-1440x860.webp` | `/product/replaced-images/prod-img-070.webp` | `journal-09_w600.webp` | 1 |
+| `PROD-IMG-071` | `f1ab565190a802474353d0760ceea15a61b49982-1440x960.jpg` | `/product/replaced-images/prod-img-071.webp` | `journal-42_w600.webp` | 1 |
+| `PROD-IMG-072` | `f76e09d708d7d9d4776ce75a6d95faa54e39774c-3000x1800.jpg` | `/product/replaced-images/prod-img-072.webp` | `journal-04_w600.webp` | 1 |
+| `PROD-IMG-073` | `ffab49dd0f80426e77a6f8c9fec7c38867d18af4-960x640.avif` | `/product/replaced-images/prod-img-073.webp` | `journal-22_w600.webp` | 2 |
