@@ -1,13 +1,275 @@
-# Image Replacement Map
+# Complete Image Replacement Map (All 3 Sites)
 
-Tracked mapping of Arun's real project images copied into `dist/` from `Documents/site-clone/Sample Images/optimized/`.
-Original filenames are preserved so zero routes or JS loaders 404.
+Source folder: `Documents/site-clone/Sample Images/optimized/` (`66` unique source images).
+Videos, tiny utility files (`< 5 KB`), masks, favicons, icons, overlays, and logos are intentionally preserved so nothing breaks.
 
-| Code ID | Site / Slot | Route | Source File (High-Res) | Destination Path | Size | Source File (600px) | Destination (600px) | Size |
-|---|---|---|---|---|---:|---|---|---:|
-| `LAB-IMG-01` | Lab / `bulletproof` | `/lab/cases/bulletproof/` | `journal-15_w600.webp` | `lab/images/bulletproof/main.webp` | 132,730 B | `journal-15_w600.webp` | `lab/images/bulletproof/main-600.webp` | 132,730 B |
-| `LAB-IMG-02` | Lab / `depo` | `/lab/cases/depo-studio/` | `journal-04_w600.webp` | `lab/images/depo/main.webp` | 116,642 B | `journal-04_w600.webp` | `lab/images/depo/main-600.webp` | 116,642 B |
-| `LAB-IMG-03` | Lab / `dima` | `/lab/cases/dima-kutsenko/` | `journal-36_w600.webp` | `lab/images/dima/main.webp` | 57,930 B | `journal-36_w600.webp` | `lab/images/dima/main-600.webp` | 57,930 B |
-| `LAB-IMG-04` | Lab / `orb` | `/lab/cases/orb-space/` | `journal-32_w600.webp` | `lab/images/orb/main.webp` | 140,526 B | `journal-32_w600.webp` | `lab/images/orb/main-600.webp` | 140,526 B |
-| `LAB-IMG-05` | Lab / `runway` | `/lab/cases/runway/` | `journal-29_w600.webp` | `lab/images/runway/main.webp` | 122,278 B | `journal-29_w600.webp` | `lab/images/runway/main-600.webp` | 122,278 B |
-| `LAB-IMG-06` | Lab / `contact` | `/lab/contact/` | `journal-01_w600.webp` | `lab/_astro/contact.DGTOomyR.webp` | 111,476 B | `journal-01_w600.webp` | `lab/_astro/contact.DGTOomyR.webp` | 111,476 B |
+| Site | Replaced | Preserved (Masks/Icons/Utility) |
+|---|---:|---:|
+| Lab (`/lab/`) | 102 | 5 |
+| Product (`/product/`) | 0 | 1 |
+| Visual (`/visual/`) | 157 | 1 |
+| **Total** | **259** | **7** |
+
+## Full File-by-File Mapping
+
+| Code ID | Site | Source File | Destination Path | Size |
+|---|---|---|---|---:|
+| `LAB-IMG-001` | `lab` | `journal-16_w600.webp` | `lab/_astro/1.xfknRqj-.webp` | 87,686 B |
+| `LAB-IMG-002` | `lab` | `journal-41_w600.webp` | `lab/_astro/2.33Ez0aq0.webp` | 75,638 B |
+| `LAB-IMG-003` | `lab` | `journal-65_w600.webp` | `lab/_astro/3.uTwY61ac.webp` | 67,680 B |
+| `LAB-IMG-004` | `lab` | `journal-66_w600.webp` | `lab/_astro/4.DsGr4bHn.webp` | 53,754 B |
+| `LAB-IMG-005` | `lab` | `journal-14_w600.webp` | `lab/_astro/5.DdEpBowI.webp` | 69,506 B |
+| `LAB-IMG-006` | `lab` | `journal-29_w600.webp` | `lab/_astro/6.DfPWzoWB.webp` | 122,278 B |
+| `LAB-IMG-007` | `lab` | `journal-54_w600.webp` | `lab/_astro/7.DPzUJqo9.jpg` | 62,524 B |
+| `LAB-IMG-008` | `lab` | `journal-63_w600.webp` | `lab/_astro/8.CnkQP8P3.webp` | 66,638 B |
+| `LAB-IMG-009` | `lab` | `journal-57_w600.webp` | `lab/_astro/9.CarRgLES.webp` | 89,506 B |
+| `LAB-IMG-010` | `lab` | `journal-31_w600.webp` | `lab/_astro/Blue_Label.CY8TZEgG.webp` | 120,986 B |
+| `LAB-IMG-011` | `lab` | `journal-01_w600.webp` | `lab/_astro/Cadbury.DVidbMEB.webp` | 111,476 B |
+| `LAB-IMG-012` | `lab` | `journal-11_w600.webp` | `lab/_astro/Crown_Royal.CIK6-nke.webp` | 125,868 B |
+| `LAB-IMG-013` | `lab` | `journal-15_w600.webp` | `lab/_astro/Don_Julio.CtbPQDFp.webp` | 132,730 B |
+| `LAB-IMG-014` | `lab` | `journal-37_w600.webp` | `lab/_astro/FAW.CpuV71E3.webp` | 56,528 B |
+| `LAB-IMG-015` | `lab` | `journal-13_w600.webp` | `lab/_astro/Ice_Chalet.DH4DpDkP.webp` | 102,758 B |
+| `LAB-IMG-016` | `lab` | `journal-58_w600.webp` | `lab/_astro/Item 2.DVsO2jKc.png` | 81,576 B |
+| `LAB-IMG-017` | `lab` | `journal-02_w600.webp` | `lab/_astro/Item 6.C8uq5L2P.png` | 105,724 B |
+| `LAB-IMG-018` | `lab` | `journal-63_w600.webp` | `lab/_astro/Item 9.hp7maPU1.webp` | 66,638 B |
+| `LAB-IMG-019` | `lab` | `journal-41_w600.webp` | `lab/_astro/Item_01.BBYPfXL5.png` | 75,638 B |
+| `LAB-IMG-020` | `lab` | `journal-27_w600.webp` | `lab/_astro/Item_02.CuVfKpgV.png` | 123,974 B |
+| `LAB-IMG-021` | `lab` | `journal-51_w600.webp` | `lab/_astro/Item_03.BBEM4OUP.png` | 47,876 B |
+| `LAB-IMG-022` | `lab` | `journal-33_w600.webp` | `lab/_astro/Item_04.CJIt6T5S.webp` | 42,374 B |
+| `LAB-IMG-023` | `lab` | `journal-45_w600.webp` | `lab/_astro/Item_05.C38x99a7.png` | 61,336 B |
+| `LAB-IMG-024` | `lab` | `journal-46_w600.webp` | `lab/_astro/Item_07.CAPq2iIi.png` | 62,330 B |
+| `LAB-IMG-025` | `lab` | `journal-49_w600.webp` | `lab/_astro/Item_08.CoDuYzdB.png` | 65,138 B |
+| `LAB-IMG-026` | `lab` | `journal-66_w600.webp` | `lab/_astro/Item_09.Bbu6EhMK.webp` | 53,754 B |
+| `LAB-IMG-027` | `lab` | `journal-10_w600.webp` | `lab/_astro/Item_1.DCWtR8lw.webp` | 66,826 B |
+| `LAB-IMG-028` | `lab` | `journal-44_w600.webp` | `lab/_astro/Item_10.BN4W3hnH.png` | 64,596 B |
+| `LAB-IMG-029` | `lab` | `journal-12_w600.webp` | `lab/_astro/Item_10.Cb4afP12.webp` | 71,046 B |
+| `LAB-IMG-030` | `lab` | `journal-38_w600.webp` | `lab/_astro/Item_10.DVZo3Y5B.webp` | 78,958 B |
+| `LAB-IMG-031` | `lab` | `journal-37_w600.webp` | `lab/_astro/Item_11.BahotTYX.webp` | 56,528 B |
+| `LAB-IMG-032` | `lab` | `journal-59_w600.webp` | `lab/_astro/Item_11.Ctcz11PS.png` | 65,050 B |
+| `LAB-IMG-033` | `lab` | `journal-19_w600.webp` | `lab/_astro/Item_11.DvJ4TERn.webp` | 120,236 B |
+| `LAB-IMG-034` | `lab` | `journal-40_w600.webp` | `lab/_astro/Item_12.BqvkcwHu.webp` | 73,288 B |
+| `LAB-IMG-035` | `lab` | `journal-04_w600.webp` | `lab/_astro/Item_12.BucVJLVa.png` | 116,642 B |
+| `LAB-IMG-036` | `lab` | `journal-48_w600.webp` | `lab/_astro/Item_13.CZuYov2U.webp` | 48,814 B |
+| `LAB-IMG-037` | `lab` | `journal-47_w600.webp` | `lab/_astro/Item_13.FszIwH2e.webp` | 64,798 B |
+| `LAB-IMG-038` | `lab` | `journal-60_w600.webp` | `lab/_astro/Item_14.Cv7x6EHL.png` | 73,844 B |
+| `LAB-IMG-039` | `lab` | `journal-55_w600.webp` | `lab/_astro/Item_14.D6LDqqIZ.webp` | 65,700 B |
+| `LAB-IMG-040` | `lab` | `journal-12_w600.webp` | `lab/_astro/Item_15.CGBNrj-6.png` | 71,046 B |
+| `LAB-IMG-041` | `lab` | `journal-52_w600.webp` | `lab/_astro/Item_15.QpiWnaeo.webp` | 50,618 B |
+| `LAB-IMG-042` | `lab` | `journal-64_w600.webp` | `lab/_astro/Item_16.30FS1xAs.png` | 97,540 B |
+| `LAB-IMG-043` | `lab` | `journal-15_w600.webp` | `lab/_astro/Item_16.CiL6S8fe.webp` | 132,730 B |
+| `LAB-IMG-044` | `lab` | `journal-55_w600.webp` | `lab/_astro/Item_17.DxSQjjhL.webp` | 65,700 B |
+| `LAB-IMG-045` | `lab` | `journal-65_w600.webp` | `lab/_astro/Item_18.l-Hs2GwH.webp` | 67,680 B |
+| `LAB-IMG-046` | `lab` | `journal-63_w600.webp` | `lab/_astro/Item_3.1UxqNgar.png` | 66,638 B |
+| `LAB-IMG-047` | `lab` | `journal-51_w600.webp` | `lab/_astro/Item_4.BDn6J_sS.webp` | 47,876 B |
+| `LAB-IMG-048` | `lab` | `journal-34_w600.webp` | `lab/_astro/Item_5.DPrWRAlC.webp` | 31,596 B |
+| `LAB-IMG-049` | `lab` | `journal-54_w600.webp` | `lab/_astro/Item_7.DtC5MzPJ.png` | 62,524 B |
+| `LAB-IMG-050` | `lab` | `journal-62_w600.webp` | `lab/_astro/Item_7.TTeqV5Zb.webp` | 56,266 B |
+| `LAB-IMG-051` | `lab` | `journal-66_w600.webp` | `lab/_astro/Item_8.BFyRtWO6.webp` | 53,754 B |
+| `LAB-IMG-052` | `lab` | `journal-04_w600.webp` | `lab/_astro/Item_9.BEWWfv-3.webp` | 116,642 B |
+| `LAB-IMG-053` | `lab` | `journal-29_w600.webp` | `lab/_astro/Liverpool_FC.p2FUwugh.webp` | 122,278 B |
+| `LAB-IMG-054` | `lab` | `journal-17_w600.webp` | `lab/_astro/Ten_Toes.DredvtZ1.webp` | 68,146 B |
+| `LAB-IMG-055` | `lab` | `journal-07_w600.webp` | `lab/_astro/Ticket.7fgJkBME.webp` | 121,766 B |
+| `LAB-IMG-056` | `lab` | `journal-14_w600.webp` | `lab/_astro/White_Claw.C4vfJl22.webp` | 69,506 B |
+| `LAB-IMG-057` | `lab` | `journal-55_w600.webp` | `lab/_astro/contact.DGTOomyR.webp` | 65,700 B |
+| `LAB-IMG-058` | `lab` | `journal-61_w600.webp` | `lab/_astro/image_001.0yaiWGny.webp` | 85,052 B |
+| `LAB-IMG-059` | `lab` | `journal-19_w600.webp` | `lab/_astro/image_002.BboRICEr.webp` | 120,236 B |
+| `LAB-IMG-060` | `lab` | `journal-62_w600.webp` | `lab/_astro/image_003.DY4azD3R.webp` | 56,266 B |
+| `LAB-IMG-061` | `lab` | `journal-30_w600.webp` | `lab/_astro/image_004.KEAzH76V.webp` | 109,156 B |
+| `LAB-IMG-062` | `lab` | `journal-16_w600.webp` | `lab/_astro/image_005.C14TPPrr.webp` | 87,686 B |
+| `LAB-IMG-063` | `lab` | `journal-59_w600.webp` | `lab/_astro/image_006.BpiFRo1w.webp` | 65,050 B |
+| `LAB-IMG-064` | `lab` | `journal-61_w600.webp` | `lab/_astro/image_007.S-b7yioi.webp` | 85,052 B |
+| `LAB-IMG-065` | `lab` | `journal-33_w600.webp` | `lab/_astro/image_008.CTnkJY3g.webp` | 42,374 B |
+| `LAB-IMG-066` | `lab` | `journal-52_w600.webp` | `lab/_astro/image_009.BGHXChzf.webp` | 50,618 B |
+| `LAB-IMG-067` | `lab` | `journal-40_w600.webp` | `lab/_astro/image_010.B1qlYF8V.webp` | 73,288 B |
+| `LAB-IMG-068` | `lab` | `journal-65_w600.webp` | `lab/_astro/image_011.DHj52q2k.webp` | 67,680 B |
+| `LAB-IMG-069` | `lab` | `journal-62_w600.webp` | `lab/_astro/image_012.H1khmhm_.webp` | 56,266 B |
+| `LAB-IMG-070` | `lab` | `journal-52_w600.webp` | `lab/_astro/image_013.CDpTjRG0.webp` | 50,618 B |
+| `LAB-IMG-071` | `lab` | `journal-56_w600.webp` | `lab/_astro/item_1.DFri9hHE.webp` | 64,082 B |
+| `LAB-IMG-072` | `lab` | `journal-26_w600.webp` | `lab/_astro/item_10.CEQh-IbB.webp` | 130,530 B |
+| `LAB-IMG-073` | `lab` | `journal-38_w600.webp` | `lab/_astro/item_11.DzIWL4sJ.webp` | 78,958 B |
+| `LAB-IMG-074` | `lab` | `journal-35_w600.webp` | `lab/_astro/item_2.CxfnDZS7.webp` | 56,306 B |
+| `LAB-IMG-075` | `lab` | `journal-02_w600.webp` | `lab/_astro/item_3.CHm2zLpv.webp` | 105,724 B |
+| `LAB-IMG-076` | `lab` | `journal-05_w600.webp` | `lab/_astro/item_4.DNkAUmiB.webp` | 97,940 B |
+| `LAB-IMG-077` | `lab` | `journal-20_w600.webp` | `lab/_astro/item_5.cAK6zvFM.webp` | 107,208 B |
+| `LAB-IMG-078` | `lab` | `journal-59_w600.webp` | `lab/_astro/item_6.cTvodZiC.webp` | 65,050 B |
+| `LAB-IMG-079` | `lab` | `journal-63_w600.webp` | `lab/_astro/item_7.dvJqx7xv.webp` | 66,638 B |
+| `LAB-IMG-080` | `lab` | `journal-47_w600.webp` | `lab/_astro/item_8.BoSmJ8xw.webp` | 64,798 B |
+| `LAB-IMG-081` | `lab` | `journal-26_w600.webp` | `lab/_astro/item_9.BO8L7yD-.webp` | 130,530 B |
+| `LAB-IMG-082` | `lab` | `journal-34_w600.webp` | `lab/_astro/locations.CdvXsyyf.webp` | 31,596 B |
+| `LAB-IMG-083` | `lab` | `journal-63_w600.webp` | `lab/_astro/mob-bg.CKXVT6Nk.webp` | 66,638 B |
+| `LAB-IMG-084` | `lab` | `journal-60_w600.webp` | `lab/_astro/ticket0.sTnIBBdl.webp` | 73,844 B |
+| `LAB-IMG-085` | `lab` | `journal-66_w600.webp` | `lab/_astro/ticket1.CSgk2Qdo.webp` | 53,754 B |
+| `LAB-IMG-086` | `lab` | `journal-64_w600.webp` | `lab/_astro/ticket2.DdeePJQ7.webp` | 97,540 B |
+| `LAB-IMG-087` | `lab` | `journal-56_w600.webp` | `lab/images/bulletproof/footer.webp` | 64,082 B |
+| `LAB-IMG-088` | `lab` | `journal-05_w600.webp` | `lab/images/bulletproof/main-600.webp` | 97,940 B |
+| `LAB-IMG-089` | `lab` | `journal-38_w600.webp` | `lab/images/bulletproof/main.webp` | 78,958 B |
+| `LAB-IMG-090` | `lab` | `journal-41_w600.webp` | `lab/images/depo/footer.webp` | 75,638 B |
+| `LAB-IMG-091` | `lab` | `journal-59_w600.webp` | `lab/images/depo/main-600.webp` | 65,050 B |
+| `LAB-IMG-092` | `lab` | `journal-13_w600.webp` | `lab/images/depo/main.webp` | 102,758 B |
+| `LAB-IMG-093` | `lab` | `journal-57_w600.webp` | `lab/images/dima/footer.webp` | 89,506 B |
+| `LAB-IMG-094` | `lab` | `journal-66_w600.webp` | `lab/images/dima/main-600.webp` | 53,754 B |
+| `LAB-IMG-095` | `lab` | `journal-34_w600.webp` | `lab/images/dima/main.webp` | 31,596 B |
+| `LAB-IMG-096` | `lab` | `journal-58_w600.webp` | `lab/images/orb/footer.webp` | 81,576 B |
+| `LAB-IMG-097` | `lab` | `journal-24_w600.webp` | `lab/images/orb/main-600.webp` | 65,708 B |
+| `LAB-IMG-098` | `lab` | `journal-55_w600.webp` | `lab/images/orb/main.webp` | 65,700 B |
+| `LAB-IMG-099` | `lab` | `journal-62_w600.webp` | `lab/images/runway/footer.jpg` | 56,266 B |
+| `LAB-IMG-100` | `lab` | `journal-09_w600.webp` | `lab/images/runway/main-600.webp` | 83,898 B |
+| `LAB-IMG-101` | `lab` | `journal-35_w600.webp` | `lab/images/runway/main.webp` | 56,306 B |
+| `LAB-IMG-102` | `lab` | `journal-64_w600.webp` | `lab/slice.webp` | 97,540 B |
+| `VISUAL-IMG-001` | `visual` | `journal-48_w600.webp` | `visual/img/awards/awww_honors.png` | 48,814 B |
+| `VISUAL-IMG-002` | `visual` | `journal-13_w600.webp` | `visual/img/awards/awww_site_day.png` | 102,758 B |
+| `VISUAL-IMG-003` | `visual` | `journal-25_w600.webp` | `visual/img/awards/dad_awards.png` | 138,958 B |
+| `VISUAL-IMG-004` | `visual` | `journal-53_w600.webp` | `visual/img/awards/jp_typography_annual.png` | 62,500 B |
+| `VISUAL-IMG-005` | `visual` | `journal-19_w600.webp` | `visual/img/awards/lovie_gold.png` | 120,236 B |
+| `VISUAL-IMG-006` | `visual` | `journal-58_w600.webp` | `visual/img/awards/webby_awards.png` | 81,576 B |
+| `VISUAL-IMG-007` | `visual` | `journal-02_w600.webp` | `visual/img/book_bottom-left_test-print.png` | 105,724 B |
+| `VISUAL-IMG-008` | `visual` | `journal-12_w600.webp` | `visual/img/book_top-righjt_hanbun.png` | 71,046 B |
+| `VISUAL-IMG-009` | `visual` | `journal-01_w600.webp` | `visual/img/borrowed-matter-cover.webp` | 111,476 B |
+| `VISUAL-IMG-010` | `visual` | `journal-58_w600.webp` | `visual/img/main-page/poster_fuji.webp` | 81,576 B |
+| `VISUAL-IMG-011` | `visual` | `journal-11_w600.webp` | `visual/img/main-page/poster_journal.webp` | 125,868 B |
+| `VISUAL-IMG-012` | `visual` | `journal-26_w600.webp` | `visual/img/main-page/poster_sukima.webp` | 130,530 B |
+| `VISUAL-IMG-013` | `visual` | `journal-32_w600.webp` | `visual/img/main-page/thumb_clay-journal.jpg` | 140,526 B |
+| `VISUAL-IMG-014` | `visual` | `journal-16_w600.webp` | `visual/img/main-page/thumb_ebisu-home.jpg` | 87,686 B |
+| `VISUAL-IMG-015` | `visual` | `journal-06_w600.webp` | `visual/img/main-page/thumb_fleet.jpg` | 103,134 B |
+| `VISUAL-IMG-016` | `visual` | `journal-35_w600.webp` | `visual/img/main-page/thumb_guide-to-hk.jpg` | 56,306 B |
+| `VISUAL-IMG-017` | `visual` | `journal-46_w600.webp` | `visual/img/main-page/thumb_hk-corner-house.jpg` | 62,330 B |
+| `VISUAL-IMG-018` | `visual` | `journal-20_w600.webp` | `visual/img/main-page/thumb_how-i-journal.jpg` | 107,208 B |
+| `VISUAL-IMG-019` | `visual` | `journal-01_w600.webp` | `visual/img/main-page/thumb_liminal.jpg` | 111,476 B |
+| `VISUAL-IMG-020` | `visual` | `journal-41_w600.webp` | `visual/img/main-page/thumb_scripting-app.jpg` | 75,638 B |
+| `VISUAL-IMG-021` | `visual` | `journal-63_w600.webp` | `visual/img/main-page/thumb_space.jpg` | 66,638 B |
+| `VISUAL-IMG-022` | `visual` | `journal-18_w600.webp` | `visual/img/photo/portrait_2025-small.webp` | 67,250 B |
+| `VISUAL-IMG-023` | `visual` | `journal-29_w600.webp` | `visual/img/script_app_th_001.jpg` | 122,278 B |
+| `VISUAL-IMG-024` | `visual` | `journal-61_w600.webp` | `visual/img/sqncr_01.jpg` | 85,052 B |
+| `VISUAL-IMG-025` | `visual` | `journal-17_w600.webp` | `visual/img/the-book-vert.png` | 68,146 B |
+| `VISUAL-IMG-026` | `visual` | `journal-65_w600.webp` | `visual/min/artworks/sample/journal-01_w1050.webp` | 67,680 B |
+| `VISUAL-IMG-027` | `visual` | `journal-38_w600.webp` | `visual/min/artworks/sample/journal-01_w600.webp` | 78,958 B |
+| `VISUAL-IMG-028` | `visual` | `journal-11_w600.webp` | `visual/min/artworks/sample/journal-02_w1050.webp` | 125,868 B |
+| `VISUAL-IMG-029` | `visual` | `journal-54_w600.webp` | `visual/min/artworks/sample/journal-02_w600.webp` | 62,524 B |
+| `VISUAL-IMG-030` | `visual` | `journal-21_w600.webp` | `visual/min/artworks/sample/journal-03_w1050.webp` | 100,064 B |
+| `VISUAL-IMG-031` | `visual` | `journal-18_w600.webp` | `visual/min/artworks/sample/journal-03_w600.webp` | 67,250 B |
+| `VISUAL-IMG-032` | `visual` | `journal-40_w600.webp` | `visual/min/artworks/sample/journal-04_w1050.webp` | 73,288 B |
+| `VISUAL-IMG-033` | `visual` | `journal-65_w600.webp` | `visual/min/artworks/sample/journal-04_w600.webp` | 67,680 B |
+| `VISUAL-IMG-034` | `visual` | `journal-53_w600.webp` | `visual/min/artworks/sample/journal-05_w1050.webp` | 62,500 B |
+| `VISUAL-IMG-035` | `visual` | `journal-50_w600.webp` | `visual/min/artworks/sample/journal-05_w600.webp` | 47,312 B |
+| `VISUAL-IMG-036` | `visual` | `journal-20_w600.webp` | `visual/min/artworks/sample/journal-06_w1050.webp` | 107,208 B |
+| `VISUAL-IMG-037` | `visual` | `journal-26_w600.webp` | `visual/min/artworks/sample/journal-06_w600.webp` | 130,530 B |
+| `VISUAL-IMG-038` | `visual` | `journal-49_w600.webp` | `visual/min/artworks/sample/journal-07_w1050.webp` | 65,138 B |
+| `VISUAL-IMG-039` | `visual` | `journal-02_w600.webp` | `visual/min/artworks/sample/journal-07_w600.webp` | 105,724 B |
+| `VISUAL-IMG-040` | `visual` | `journal-14_w600.webp` | `visual/min/artworks/sample/journal-08_w1050.webp` | 69,506 B |
+| `VISUAL-IMG-041` | `visual` | `journal-50_w600.webp` | `visual/min/artworks/sample/journal-08_w600.webp` | 47,312 B |
+| `VISUAL-IMG-042` | `visual` | `journal-10_w600.webp` | `visual/min/artworks/sample/journal-09_w1050.webp` | 66,826 B |
+| `VISUAL-IMG-043` | `visual` | `journal-07_w600.webp` | `visual/min/artworks/sample/journal-09_w600.webp` | 121,766 B |
+| `VISUAL-IMG-044` | `visual` | `journal-45_w600.webp` | `visual/min/artworks/sample/journal-10_w1050.webp` | 61,336 B |
+| `VISUAL-IMG-045` | `visual` | `journal-46_w600.webp` | `visual/min/artworks/sample/journal-10_w600.webp` | 62,330 B |
+| `VISUAL-IMG-046` | `visual` | `journal-04_w600.webp` | `visual/min/artworks/sample/journal-11_w1050.webp` | 116,642 B |
+| `VISUAL-IMG-047` | `visual` | `journal-04_w600.webp` | `visual/min/artworks/sample/journal-11_w600.webp` | 116,642 B |
+| `VISUAL-IMG-048` | `visual` | `journal-66_w600.webp` | `visual/min/artworks/sample/journal-12_w1050.webp` | 53,754 B |
+| `VISUAL-IMG-049` | `visual` | `journal-61_w600.webp` | `visual/min/artworks/sample/journal-12_w600.webp` | 85,052 B |
+| `VISUAL-IMG-050` | `visual` | `journal-42_w600.webp` | `visual/min/artworks/sample/journal-13_w1050.webp` | 65,764 B |
+| `VISUAL-IMG-051` | `visual` | `journal-39_w600.webp` | `visual/min/artworks/sample/journal-13_w600.webp` | 64,116 B |
+| `VISUAL-IMG-052` | `visual` | `journal-58_w600.webp` | `visual/min/artworks/sample/journal-14_w1050.webp` | 81,576 B |
+| `VISUAL-IMG-053` | `visual` | `journal-42_w600.webp` | `visual/min/artworks/sample/journal-14_w600.webp` | 65,764 B |
+| `VISUAL-IMG-054` | `visual` | `journal-16_w600.webp` | `visual/min/artworks/sample/journal-15_w1050.webp` | 87,686 B |
+| `VISUAL-IMG-055` | `visual` | `journal-64_w600.webp` | `visual/min/artworks/sample/journal-15_w600.webp` | 97,540 B |
+| `VISUAL-IMG-056` | `visual` | `journal-60_w600.webp` | `visual/min/artworks/sample/journal-16_w1050.webp` | 73,844 B |
+| `VISUAL-IMG-057` | `visual` | `journal-22_w600.webp` | `visual/min/artworks/sample/journal-16_w600.webp` | 93,756 B |
+| `VISUAL-IMG-058` | `visual` | `journal-20_w600.webp` | `visual/min/artworks/sample/journal-17_w1050.webp` | 107,208 B |
+| `VISUAL-IMG-059` | `visual` | `journal-27_w600.webp` | `visual/min/artworks/sample/journal-17_w600.webp` | 123,974 B |
+| `VISUAL-IMG-060` | `visual` | `journal-56_w600.webp` | `visual/min/artworks/sample/journal-18_w1050.webp` | 64,082 B |
+| `VISUAL-IMG-061` | `visual` | `journal-44_w600.webp` | `visual/min/artworks/sample/journal-18_w600.webp` | 64,596 B |
+| `VISUAL-IMG-062` | `visual` | `journal-59_w600.webp` | `visual/min/artworks/sample/journal-19_w1050.webp` | 65,050 B |
+| `VISUAL-IMG-063` | `visual` | `journal-30_w600.webp` | `visual/min/artworks/sample/journal-19_w600.webp` | 109,156 B |
+| `VISUAL-IMG-064` | `visual` | `journal-09_w600.webp` | `visual/min/artworks/sample/journal-20_w1050.webp` | 83,898 B |
+| `VISUAL-IMG-065` | `visual` | `journal-52_w600.webp` | `visual/min/artworks/sample/journal-20_w600.webp` | 50,618 B |
+| `VISUAL-IMG-066` | `visual` | `journal-05_w600.webp` | `visual/min/artworks/sample/journal-21_w1050.webp` | 97,940 B |
+| `VISUAL-IMG-067` | `visual` | `journal-26_w600.webp` | `visual/min/artworks/sample/journal-21_w600.webp` | 130,530 B |
+| `VISUAL-IMG-068` | `visual` | `journal-23_w600.webp` | `visual/min/artworks/sample/journal-22_w1050.webp` | 117,718 B |
+| `VISUAL-IMG-069` | `visual` | `journal-06_w600.webp` | `visual/min/artworks/sample/journal-22_w600.webp` | 103,134 B |
+| `VISUAL-IMG-070` | `visual` | `journal-07_w600.webp` | `visual/min/artworks/sample/journal-23_w1050.webp` | 121,766 B |
+| `VISUAL-IMG-071` | `visual` | `journal-58_w600.webp` | `visual/min/artworks/sample/journal-23_w600.webp` | 81,576 B |
+| `VISUAL-IMG-072` | `visual` | `journal-25_w600.webp` | `visual/min/artworks/sample/journal-24_w1050.webp` | 138,958 B |
+| `VISUAL-IMG-073` | `visual` | `journal-62_w600.webp` | `visual/min/artworks/sample/journal-24_w600.webp` | 56,266 B |
+| `VISUAL-IMG-074` | `visual` | `journal-03_w600.webp` | `visual/min/artworks/sample/journal-25_w1050.webp` | 72,612 B |
+| `VISUAL-IMG-075` | `visual` | `journal-17_w600.webp` | `visual/min/artworks/sample/journal-25_w600.webp` | 68,146 B |
+| `VISUAL-IMG-076` | `visual` | `journal-28_w600.webp` | `visual/min/artworks/sample/journal-26_w1050.webp` | 84,390 B |
+| `VISUAL-IMG-077` | `visual` | `journal-18_w600.webp` | `visual/min/artworks/sample/journal-26_w600.webp` | 67,250 B |
+| `VISUAL-IMG-078` | `visual` | `journal-21_w600.webp` | `visual/min/artworks/sample/journal-27_w1050.webp` | 100,064 B |
+| `VISUAL-IMG-079` | `visual` | `journal-24_w600.webp` | `visual/min/artworks/sample/journal-27_w600.webp` | 65,708 B |
+| `VISUAL-IMG-080` | `visual` | `journal-50_w600.webp` | `visual/min/artworks/sample/journal-28_w1050.webp` | 47,312 B |
+| `VISUAL-IMG-081` | `visual` | `journal-35_w600.webp` | `visual/min/artworks/sample/journal-28_w600.webp` | 56,306 B |
+| `VISUAL-IMG-082` | `visual` | `journal-55_w600.webp` | `visual/min/artworks/sample/journal-29_w1050.webp` | 65,700 B |
+| `VISUAL-IMG-083` | `visual` | `journal-54_w600.webp` | `visual/min/artworks/sample/journal-29_w600.webp` | 62,524 B |
+| `VISUAL-IMG-084` | `visual` | `journal-11_w600.webp` | `visual/min/artworks/sample/journal-30_w1050.webp` | 125,868 B |
+| `VISUAL-IMG-085` | `visual` | `journal-50_w600.webp` | `visual/min/artworks/sample/journal-30_w600.webp` | 47,312 B |
+| `VISUAL-IMG-086` | `visual` | `journal-40_w600.webp` | `visual/min/artworks/sample/journal-31_w1050.webp` | 73,288 B |
+| `VISUAL-IMG-087` | `visual` | `journal-24_w600.webp` | `visual/min/artworks/sample/journal-31_w600.webp` | 65,708 B |
+| `VISUAL-IMG-088` | `visual` | `journal-45_w600.webp` | `visual/min/artworks/sample/journal-32_w1050.webp` | 61,336 B |
+| `VISUAL-IMG-089` | `visual` | `journal-23_w600.webp` | `visual/min/artworks/sample/journal-32_w600.webp` | 117,718 B |
+| `VISUAL-IMG-090` | `visual` | `journal-34_w600.webp` | `visual/min/artworks/sample/journal-33_w1050.webp` | 31,596 B |
+| `VISUAL-IMG-091` | `visual` | `journal-60_w600.webp` | `visual/min/artworks/sample/journal-33_w600.webp` | 73,844 B |
+| `VISUAL-IMG-092` | `visual` | `journal-64_w600.webp` | `visual/min/artworks/sample/journal-34_w1050.webp` | 97,540 B |
+| `VISUAL-IMG-093` | `visual` | `journal-54_w600.webp` | `visual/min/artworks/sample/journal-34_w600.webp` | 62,524 B |
+| `VISUAL-IMG-094` | `visual` | `journal-37_w600.webp` | `visual/min/artworks/sample/journal-35_w1050.webp` | 56,528 B |
+| `VISUAL-IMG-095` | `visual` | `journal-60_w600.webp` | `visual/min/artworks/sample/journal-35_w600.webp` | 73,844 B |
+| `VISUAL-IMG-096` | `visual` | `journal-23_w600.webp` | `visual/min/artworks/sample/journal-36_w1050.webp` | 117,718 B |
+| `VISUAL-IMG-097` | `visual` | `journal-42_w600.webp` | `visual/min/artworks/sample/journal-36_w600.webp` | 65,764 B |
+| `VISUAL-IMG-098` | `visual` | `journal-62_w600.webp` | `visual/min/artworks/sample/journal-37_w1050.webp` | 56,266 B |
+| `VISUAL-IMG-099` | `visual` | `journal-57_w600.webp` | `visual/min/artworks/sample/journal-37_w600.webp` | 89,506 B |
+| `VISUAL-IMG-100` | `visual` | `journal-16_w600.webp` | `visual/min/artworks/sample/journal-38_w1050.webp` | 87,686 B |
+| `VISUAL-IMG-101` | `visual` | `journal-36_w600.webp` | `visual/min/artworks/sample/journal-38_w600.webp` | 57,930 B |
+| `VISUAL-IMG-102` | `visual` | `journal-13_w600.webp` | `visual/min/artworks/sample/journal-39_w1050.webp` | 102,758 B |
+| `VISUAL-IMG-103` | `visual` | `journal-28_w600.webp` | `visual/min/artworks/sample/journal-39_w600.webp` | 84,390 B |
+| `VISUAL-IMG-104` | `visual` | `journal-30_w600.webp` | `visual/min/artworks/sample/journal-40_w1050.webp` | 109,156 B |
+| `VISUAL-IMG-105` | `visual` | `journal-01_w600.webp` | `visual/min/artworks/sample/journal-40_w600.webp` | 111,476 B |
+| `VISUAL-IMG-106` | `visual` | `journal-12_w600.webp` | `visual/min/artworks/sample/journal-41_w1050.webp` | 71,046 B |
+| `VISUAL-IMG-107` | `visual` | `journal-59_w600.webp` | `visual/min/artworks/sample/journal-41_w600.webp` | 65,050 B |
+| `VISUAL-IMG-108` | `visual` | `journal-43_w600.webp` | `visual/min/artworks/sample/journal-42_w1050.webp` | 61,130 B |
+| `VISUAL-IMG-109` | `visual` | `journal-53_w600.webp` | `visual/min/artworks/sample/journal-42_w600.webp` | 62,500 B |
+| `VISUAL-IMG-110` | `visual` | `journal-24_w600.webp` | `visual/min/artworks/sample/journal-43_w1050.webp` | 65,708 B |
+| `VISUAL-IMG-111` | `visual` | `journal-04_w600.webp` | `visual/min/artworks/sample/journal-43_w600.webp` | 116,642 B |
+| `VISUAL-IMG-112` | `visual` | `journal-46_w600.webp` | `visual/min/artworks/sample/journal-44_w1050.webp` | 62,330 B |
+| `VISUAL-IMG-113` | `visual` | `journal-21_w600.webp` | `visual/min/artworks/sample/journal-44_w600.webp` | 100,064 B |
+| `VISUAL-IMG-114` | `visual` | `journal-46_w600.webp` | `visual/min/artworks/sample/journal-45_w1050.webp` | 62,330 B |
+| `VISUAL-IMG-115` | `visual` | `journal-28_w600.webp` | `visual/min/artworks/sample/journal-45_w600.webp` | 84,390 B |
+| `VISUAL-IMG-116` | `visual` | `journal-15_w600.webp` | `visual/min/artworks/sample/journal-46_w1050.webp` | 132,730 B |
+| `VISUAL-IMG-117` | `visual` | `journal-36_w600.webp` | `visual/min/artworks/sample/journal-46_w600.webp` | 57,930 B |
+| `VISUAL-IMG-118` | `visual` | `journal-28_w600.webp` | `visual/min/artworks/sample/journal-47_w1050.webp` | 84,390 B |
+| `VISUAL-IMG-119` | `visual` | `journal-38_w600.webp` | `visual/min/artworks/sample/journal-47_w600.webp` | 78,958 B |
+| `VISUAL-IMG-120` | `visual` | `journal-35_w600.webp` | `visual/min/artworks/sample/journal-48_w1050.webp` | 56,306 B |
+| `VISUAL-IMG-121` | `visual` | `journal-17_w600.webp` | `visual/min/artworks/sample/journal-48_w600.webp` | 68,146 B |
+| `VISUAL-IMG-122` | `visual` | `journal-13_w600.webp` | `visual/min/artworks/sample/journal-49_w1050.webp` | 102,758 B |
+| `VISUAL-IMG-123` | `visual` | `journal-34_w600.webp` | `visual/min/artworks/sample/journal-49_w600.webp` | 31,596 B |
+| `VISUAL-IMG-124` | `visual` | `journal-13_w600.webp` | `visual/min/artworks/sample/journal-50_w1050.webp` | 102,758 B |
+| `VISUAL-IMG-125` | `visual` | `journal-56_w600.webp` | `visual/min/artworks/sample/journal-50_w600.webp` | 64,082 B |
+| `VISUAL-IMG-126` | `visual` | `journal-22_w600.webp` | `visual/min/artworks/sample/journal-51_w1050.webp` | 93,756 B |
+| `VISUAL-IMG-127` | `visual` | `journal-14_w600.webp` | `visual/min/artworks/sample/journal-51_w600.webp` | 69,506 B |
+| `VISUAL-IMG-128` | `visual` | `journal-08_w600.webp` | `visual/min/artworks/sample/journal-52_w1050.webp` | 96,796 B |
+| `VISUAL-IMG-129` | `visual` | `journal-46_w600.webp` | `visual/min/artworks/sample/journal-52_w600.webp` | 62,330 B |
+| `VISUAL-IMG-130` | `visual` | `journal-24_w600.webp` | `visual/min/artworks/sample/journal-53_w1050.webp` | 65,708 B |
+| `VISUAL-IMG-131` | `visual` | `journal-14_w600.webp` | `visual/min/artworks/sample/journal-53_w600.webp` | 69,506 B |
+| `VISUAL-IMG-132` | `visual` | `journal-65_w600.webp` | `visual/min/artworks/sample/journal-54_w1050.webp` | 67,680 B |
+| `VISUAL-IMG-133` | `visual` | `journal-41_w600.webp` | `visual/min/artworks/sample/journal-54_w600.webp` | 75,638 B |
+| `VISUAL-IMG-134` | `visual` | `journal-36_w600.webp` | `visual/min/artworks/sample/journal-55_w1050.webp` | 57,930 B |
+| `VISUAL-IMG-135` | `visual` | `journal-09_w600.webp` | `visual/min/artworks/sample/journal-55_w600.webp` | 83,898 B |
+| `VISUAL-IMG-136` | `visual` | `journal-38_w600.webp` | `visual/min/artworks/sample/journal-56_w1050.webp` | 78,958 B |
+| `VISUAL-IMG-137` | `visual` | `journal-41_w600.webp` | `visual/min/artworks/sample/journal-56_w600.webp` | 75,638 B |
+| `VISUAL-IMG-138` | `visual` | `journal-21_w600.webp` | `visual/min/artworks/sample/journal-57_w1050.webp` | 100,064 B |
+| `VISUAL-IMG-139` | `visual` | `journal-34_w600.webp` | `visual/min/artworks/sample/journal-57_w600.webp` | 31,596 B |
+| `VISUAL-IMG-140` | `visual` | `journal-33_w600.webp` | `visual/min/artworks/sample/journal-58_w1050.webp` | 42,374 B |
+| `VISUAL-IMG-141` | `visual` | `journal-09_w600.webp` | `visual/min/artworks/sample/journal-58_w600.webp` | 83,898 B |
+| `VISUAL-IMG-142` | `visual` | `journal-02_w600.webp` | `visual/min/artworks/sample/journal-59_w1050.webp` | 105,724 B |
+| `VISUAL-IMG-143` | `visual` | `journal-53_w600.webp` | `visual/min/artworks/sample/journal-59_w600.webp` | 62,500 B |
+| `VISUAL-IMG-144` | `visual` | `journal-33_w600.webp` | `visual/min/artworks/sample/journal-60_w1050.webp` | 42,374 B |
+| `VISUAL-IMG-145` | `visual` | `journal-54_w600.webp` | `visual/min/artworks/sample/journal-60_w600.webp` | 62,524 B |
+| `VISUAL-IMG-146` | `visual` | `journal-02_w600.webp` | `visual/min/artworks/sample/journal-61_w1050.webp` | 105,724 B |
+| `VISUAL-IMG-147` | `visual` | `journal-08_w600.webp` | `visual/min/artworks/sample/journal-61_w600.webp` | 96,796 B |
+| `VISUAL-IMG-148` | `visual` | `journal-13_w600.webp` | `visual/min/artworks/sample/journal-62_w1050.webp` | 102,758 B |
+| `VISUAL-IMG-149` | `visual` | `journal-31_w600.webp` | `visual/min/artworks/sample/journal-62_w600.webp` | 120,986 B |
+| `VISUAL-IMG-150` | `visual` | `journal-03_w600.webp` | `visual/min/artworks/sample/journal-63_w1050.webp` | 72,612 B |
+| `VISUAL-IMG-151` | `visual` | `journal-40_w600.webp` | `visual/min/artworks/sample/journal-63_w600.webp` | 73,288 B |
+| `VISUAL-IMG-152` | `visual` | `journal-16_w600.webp` | `visual/min/artworks/sample/journal-64_w1050.webp` | 87,686 B |
+| `VISUAL-IMG-153` | `visual` | `journal-13_w600.webp` | `visual/min/artworks/sample/journal-64_w600.webp` | 102,758 B |
+| `VISUAL-IMG-154` | `visual` | `journal-45_w600.webp` | `visual/min/artworks/sample/journal-65_w1050.webp` | 61,336 B |
+| `VISUAL-IMG-155` | `visual` | `journal-41_w600.webp` | `visual/min/artworks/sample/journal-65_w600.webp` | 75,638 B |
+| `VISUAL-IMG-156` | `visual` | `journal-59_w600.webp` | `visual/min/artworks/sample/journal-66_w1050.webp` | 65,050 B |
+| `VISUAL-IMG-157` | `visual` | `journal-05_w600.webp` | `visual/min/artworks/sample/journal-66_w600.webp` | 97,940 B |
