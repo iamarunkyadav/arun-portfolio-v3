@@ -92,34 +92,19 @@ html,body{max-width:100%;overflow-x:clip;}
 .font-serif,.serif,[style*="Instrument Serif"],[style*="Mixta Pro"]{font-family:"Manrope","Space Grotesk",sans-serif!important;}
 
 /* iamarunkyadav-13-letters */
-.hero_letters .iam-l0{left:calc(38.0 / var(--to-rem));width:calc(54.26 / var(--to-rem));height:calc(198.28 / var(--to-rem));bottom:calc(-6.0 / var(--to-rem))}
-.hero_letters .iam-l1{left:calc(96.44 / var(--to-rem));width:calc(147.14 / var(--to-rem));height:calc(148.71 / var(--to-rem));bottom:calc(-9.65 / var(--to-rem))}
-.hero_letters .iam-l2{left:calc(248.28 / var(--to-rem));width:calc(199.32 / var(--to-rem));height:calc(143.49 / var(--to-rem));bottom:calc(-6.0 / var(--to-rem))}
-.hero_letters .iam-l3{left:calc(455.43 / var(--to-rem));width:calc(147.14 / var(--to-rem));height:calc(148.71 / var(--to-rem));bottom:calc(-9.65 / var(--to-rem))}
-.hero_letters .iam-l4{left:calc(607.27 / var(--to-rem));width:calc(89.75 / var(--to-rem));height:calc(141.93 / var(--to-rem));bottom:calc(-6.0 / var(--to-rem))}
-.hero_letters .iam-l5{left:calc(702.24 / var(--to-rem));width:calc(137.23 / var(--to-rem));height:calc(143.49 / var(--to-rem));bottom:calc(-8.09 / var(--to-rem))}
-.hero_letters .iam-l6{left:calc(856.69 / var(--to-rem));width:calc(137.23 / var(--to-rem));height:calc(143.49 / var(--to-rem));bottom:calc(-6.0 / var(--to-rem))}
-.hero_letters .iam-l7{left:calc(1010.09 / var(--to-rem));width:calc(137.23 / var(--to-rem));height:calc(194.63 / var(--to-rem));bottom:calc(-6.0 / var(--to-rem))}
-.hero_letters .iam-l8{left:calc(1148.89 / var(--to-rem));width:calc(137.23 / var(--to-rem));height:calc(193.58 / var(--to-rem));bottom:calc(-58.18 / var(--to-rem))}
-.hero_letters .iam-l9{left:calc(1294.99 / var(--to-rem));width:calc(147.14 / var(--to-rem));height:calc(148.71 / var(--to-rem));bottom:calc(-9.65 / var(--to-rem))}
-.hero_letters .iam-l10{left:calc(1440.57 / var(--to-rem));width:calc(148.19 / var(--to-rem));height:calc(198.28 / var(--to-rem));bottom:calc(-9.65 / var(--to-rem))}
-.hero_letters .iam-l11{left:calc(1597.63 / var(--to-rem));width:calc(147.14 / var(--to-rem));height:calc(148.71 / var(--to-rem));bottom:calc(-9.65 / var(--to-rem))}
-.hero_letters .iam-l12{left:calc(1735.38 / var(--to-rem));width:calc(146.62 / var(--to-rem));height:calc(141.4 / var(--to-rem));bottom:calc(-6.0 / var(--to-rem))}
-@media(max-width:767px){
-.hero_letters .iam-l0{left:calc(14.63 / var(--to-rem));width:calc(20.89 / var(--to-rem));height:calc(76.34 / var(--to-rem));bottom:calc(-2.31 / var(--to-rem))}
-.hero_letters .iam-l1{left:calc(37.13 / var(--to-rem));width:calc(56.65 / var(--to-rem));height:calc(57.25 / var(--to-rem));bottom:calc(-3.72 / var(--to-rem))}
-.hero_letters .iam-l2{left:calc(95.59 / var(--to-rem));width:calc(76.74 / var(--to-rem));height:calc(55.24 / var(--to-rem));bottom:calc(-2.31 / var(--to-rem))}
-.hero_letters .iam-l3{left:calc(175.34 / var(--to-rem));width:calc(56.65 / var(--to-rem));height:calc(57.25 / var(--to-rem));bottom:calc(-3.72 / var(--to-rem))}
-.hero_letters .iam-l4{left:calc(233.8 / var(--to-rem));width:calc(34.55 / var(--to-rem));height:calc(54.64 / var(--to-rem));bottom:calc(-2.31 / var(--to-rem))}
-.hero_letters .iam-l5{left:calc(270.36 / var(--to-rem));width:calc(52.83 / var(--to-rem));height:calc(55.24 / var(--to-rem));bottom:calc(-3.11 / var(--to-rem))}
-.hero_letters .iam-l6{left:calc(329.83 / var(--to-rem));width:calc(52.83 / var(--to-rem));height:calc(55.24 / var(--to-rem));bottom:calc(-2.31 / var(--to-rem))}
-.hero_letters .iam-l7{left:calc(388.88 / var(--to-rem));width:calc(52.83 / var(--to-rem));height:calc(74.93 / var(--to-rem));bottom:calc(-2.31 / var(--to-rem))}
-.hero_letters .iam-l8{left:calc(442.32 / var(--to-rem));width:calc(52.83 / var(--to-rem));height:calc(74.53 / var(--to-rem));bottom:calc(-22.4 / var(--to-rem))}
-.hero_letters .iam-l9{left:calc(498.57 / var(--to-rem));width:calc(56.65 / var(--to-rem));height:calc(57.25 / var(--to-rem));bottom:calc(-3.72 / var(--to-rem))}
-.hero_letters .iam-l10{left:calc(554.62 / var(--to-rem));width:calc(57.05 / var(--to-rem));height:calc(76.34 / var(--to-rem));bottom:calc(-3.72 / var(--to-rem))}
-.hero_letters .iam-l11{left:calc(615.09 / var(--to-rem));width:calc(56.65 / var(--to-rem));height:calc(57.25 / var(--to-rem));bottom:calc(-3.72 / var(--to-rem))}
-.hero_letters .iam-l12{left:calc(668.12 / var(--to-rem));width:calc(56.45 / var(--to-rem));height:calc(54.44 / var(--to-rem));bottom:calc(-2.31 / var(--to-rem))}
-}
+.hero_letters .iam-l0{left:calc(38.0 / 1920 * 100vw);width:calc(54.26 / 1920 * 100vw);height:calc(198.28 / 1920 * 100vw);bottom:calc(-6.0 / 1920 * 100vw)}
+.hero_letters .iam-l1{left:calc(96.44 / 1920 * 100vw);width:calc(147.14 / 1920 * 100vw);height:calc(148.71 / 1920 * 100vw);bottom:calc(-9.65 / 1920 * 100vw)}
+.hero_letters .iam-l2{left:calc(248.28 / 1920 * 100vw);width:calc(199.32 / 1920 * 100vw);height:calc(143.49 / 1920 * 100vw);bottom:calc(-6.0 / 1920 * 100vw)}
+.hero_letters .iam-l3{left:calc(455.43 / 1920 * 100vw);width:calc(147.14 / 1920 * 100vw);height:calc(148.71 / 1920 * 100vw);bottom:calc(-9.65 / 1920 * 100vw)}
+.hero_letters .iam-l4{left:calc(607.27 / 1920 * 100vw);width:calc(89.75 / 1920 * 100vw);height:calc(141.93 / 1920 * 100vw);bottom:calc(-6.0 / 1920 * 100vw)}
+.hero_letters .iam-l5{left:calc(702.24 / 1920 * 100vw);width:calc(137.23 / 1920 * 100vw);height:calc(143.49 / 1920 * 100vw);bottom:calc(-8.09 / 1920 * 100vw)}
+.hero_letters .iam-l6{left:calc(856.69 / 1920 * 100vw);width:calc(137.23 / 1920 * 100vw);height:calc(143.49 / 1920 * 100vw);bottom:calc(-6.0 / 1920 * 100vw)}
+.hero_letters .iam-l7{left:calc(1010.09 / 1920 * 100vw);width:calc(137.23 / 1920 * 100vw);height:calc(194.63 / 1920 * 100vw);bottom:calc(-6.0 / 1920 * 100vw)}
+.hero_letters .iam-l8{left:calc(1148.89 / 1920 * 100vw);width:calc(137.23 / 1920 * 100vw);height:calc(193.58 / 1920 * 100vw);bottom:calc(-58.18 / 1920 * 100vw)}
+.hero_letters .iam-l9{left:calc(1294.99 / 1920 * 100vw);width:calc(147.14 / 1920 * 100vw);height:calc(148.71 / 1920 * 100vw);bottom:calc(-9.65 / 1920 * 100vw)}
+.hero_letters .iam-l10{left:calc(1440.57 / 1920 * 100vw);width:calc(148.19 / 1920 * 100vw);height:calc(198.28 / 1920 * 100vw);bottom:calc(-9.65 / 1920 * 100vw)}
+.hero_letters .iam-l11{left:calc(1597.63 / 1920 * 100vw);width:calc(147.14 / 1920 * 100vw);height:calc(148.71 / 1920 * 100vw);bottom:calc(-9.65 / 1920 * 100vw)}
+.hero_letters .iam-l12{left:calc(1735.38 / 1920 * 100vw);width:calc(146.62 / 1920 * 100vw);height:calc(141.4 / 1920 * 100vw);bottom:calc(-6.0 / 1920 * 100vw)}
 
 /* === ARUN LAB INVERTED COLOR SYSTEM (Paper #F2F3EE | Cobalt #0022FF | Ink #0C0C0E) === */
 :root {
@@ -174,3 +159,56 @@ html, body, main, .loader {
 html, body, main, button, input, textarea, .hero_cols, .hero_line, .falling-text, .nav_item, .footer {
   font-family: "NeueMachina", "PP Neue Machina", "Manrope", sans-serif !important;
 }
+
+/* === LAB PAPER MODE CONTRAST + FLUID HERO WORDMARK === */
+.hero_letters {
+  width: 100vw !important;
+  transform: translateY(calc(-100% - 19 / 1920 * 100vw)) !important;
+}
+.hero_letters .empty-letter {
+  height: calc(334 / 1920 * 100vw) !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+body, main, header, section, footer, nav, .nav_list, .nav_link, .nav_item,
+.hero_cols, .hero_line, .falling-text, .awards, .footer_link, .footer_copy,
+.case-hero_item, .project_item, .num_text, .scroll_down, .contact_text {
+  color: #0C0C0E !important;
+}
+.num_text, .footer_copy, .case-hero_item-line {
+  color: #52525B !important;
+}
+.num_dot {
+  background-color: #0022FF !important;
+}
+.nav_burger, .nav_burger *,
+.nav_cta, .nav_cta *,
+.flip-page_cta, .flip-page_cta *,
+.flip-page_close, .flip-page_close *,
+.hero_video-sound, .hero_video-sound * {
+  color: #FFFFFF !important;
+}
+.nav_burger, .nav_cta, .flip-page_cta, .flip-page_close {
+  background-color: #0022FF !important;
+  border-color: #0C0C0E !important;
+}
+.nav_burger:hover, .nav_cta:hover {
+  background-color: #FF3B00 !important;
+}
+.nav_side-logo, .hero_logo, .falling-text span {
+  color: #0022FF !important;
+}
+.flip-page {
+  background-color: #FFFFFF !important;
+  color: #0C0C0E !important;
+}
+.flip-page input, .flip-page textarea, .flip-page button:not(.flip-page_close):not(.flip-page_cta) {
+  background-color: #F2F3EE !important;
+  color: #0C0C0E !important;
+  border-color: #0C0C0E !important;
+}
+
+/* force-ink-text-chars */
+.text-char, .hero_char, .loader_char { color: #0C0C0E !important; }
+.falling-text span .text-char { color: #0022FF !important; }
