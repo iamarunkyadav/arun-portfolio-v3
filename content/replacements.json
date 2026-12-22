@@ -16,47 +16,107 @@
     "/product/projects/feedback/"
   ],
   "text_replacements": [
-    { "old": "hello@rekhchandsahu.com", "new": "iamarunkyadav@gmail.com" },
-    { "old": "hello.rekhchand@gmail.com", "new": "iamarunkyadav@gmail.com" },
-    { "old": "rekhchandsahu", "new": "iamarunkyadav" },
-    { "old": "rekhchand_design", "new": "iamarunkyadav" },
-    { "old": "rekhchandsahu.com", "new": "iamarunkyadav.com" },
-    { "old": "Rekhchand Sahu", "new": "Arun Kumar Yadav" },
-    { "old": "hello@stabondar.com", "new": "iamarunkyadav@gmail.com" },
-    { "old": "hey@stabondar.com", "new": "iamarunkyadav@gmail.com" },
-    { "old": "Stas Bondar", "new": "Arun Kumar Yadav" },
-    { "old": "Stanislav Bondar", "new": "Arun Kumar Yadav" },
-    { "old": "stabondar.com", "new": "iamarunkyadav.com" },
-    { "old": "HALF OF THE JOURNAL", "new": "VISUAL ARCHIVE 2026" },
-    { "old": "Half of the Journal", "new": "Visual Archive 2026" },
-    { "old": "Half of a Journal", "new": "Arun Visual Journal" },
-    { "old": "Half of Mt. Fuji", "new": "Unblox Learning Kit" },
-    { "old": "½ of the book", "new": "Visual Archive 2026" },
-    { "old": "Half of Eight", "new": "Arun Kumar Yadav" },
-    { "old": "halfof8.com", "new": "iamarunkyadav.com" },
-    { "old": "info@halfof8.com", "new": "iamarunkyadav@gmail.com" },
-    { "old": "Loopsii", "new": "Unblox" }
+    {
+      "old": "hello@rekhchandsahu.com",
+      "new": "iamarunkyadav@gmail.com"
+    },
+    {
+      "old": "hello.rekhchand@gmail.com",
+      "new": "iamarunkyadav@gmail.com"
+    },
+    {
+      "old": "rekhchandsahu",
+      "new": "iamarunkyadav"
+    },
+    {
+      "old": "rekhchand_design",
+      "new": "iamarunkyadav"
+    },
+    {
+      "old": "rekhchandsahu.com",
+      "new": "iamarunkyadav.com"
+    },
+    {
+      "old": "Rekhchand Sahu",
+      "new": "Arun Kumar Yadav"
+    },
+    {
+      "old": "hello@stabondar.com",
+      "new": "iamarunkyadav@gmail.com"
+    },
+    {
+      "old": "hey@stabondar.com",
+      "new": "iamarunkyadav@gmail.com"
+    },
+    {
+      "old": "Stas Bondar",
+      "new": "Arun Kumar Yadav"
+    },
+    {
+      "old": "Stanislav Bondar",
+      "new": "Arun Kumar Yadav"
+    },
+    {
+      "old": "stabondar.com",
+      "new": "iamarunkyadav.com"
+    },
+    {
+      "old": "HALF OF THE JOURNAL",
+      "new": "VISUAL ARCHIVE 2026"
+    },
+    {
+      "old": "Half of the Journal",
+      "new": "Visual Archive 2026"
+    },
+    {
+      "old": "Half of a Journal",
+      "new": "Arun Visual Journal"
+    },
+    {
+      "old": "Half of Mt. Fuji",
+      "new": "Unblox Learning Kit"
+    },
+    {
+      "old": "\u00bd of the book",
+      "new": "Visual Archive 2026"
+    },
+    {
+      "old": "Half of Eight",
+      "new": "Arun Kumar Yadav"
+    },
+    {
+      "old": "halfof8.com",
+      "new": "iamarunkyadav.com"
+    },
+    {
+      "old": "info@halfof8.com",
+      "new": "iamarunkyadav@gmail.com"
+    },
+    {
+      "old": "Loopsii",
+      "new": "Unblox"
+    }
   ],
   "product_font_map": [
     {
       "old": "url(../_astro/Instrument Serif-Ultralight.fq-4W-Eu.woff2)format(\"woff2\")",
-      "new": "url(\"/fonts/instrument-serif-regular.ttf\") format(\"truetype\")"
+      "new": "url(\"/product/_astro/PPEditorialNew-Ultralight.fq-4W-Eu.woff2\") format(\"woff2\")"
     },
     {
       "old": "url(../_astro/Instrument Serif-UltralightItalic.DRFp7sTr.woff2)format(\"woff2\")",
-      "new": "url(\"/fonts/instrument-serif-italic.ttf\") format(\"truetype\")"
+      "new": "url(\"/product/_astro/PPEditorialNew-UltralightItalic.DRFp7sTr.woff2\") format(\"woff2\")"
     },
     {
       "old": "url(../_astro/Sora-Regular.978PBIaN.woff2)format(\"woff2\")",
-      "new": "url(\"/fonts/sora-var.ttf\") format(\"truetype\")"
+      "new": "url(\"/product/_astro/PPNeueMontreal-Regular.978PBIaN.woff2\") format(\"woff2\")"
     },
     {
       "old": "url(../_astro/Sora-Book.8gtBOkHq.woff2)format(\"woff2\")",
-      "new": "url(\"/fonts/sora-var.ttf\") format(\"truetype\")"
+      "new": "url(\"/product/_astro/PPNeueMontreal-Book.8gtBOkHq.woff2\") format(\"woff2\")"
     },
     {
       "old": "url(../_astro/Geist Mono-Regular.CcDbH3Bk.woff2)format(\"woff2\")",
-      "new": "url(\"/fonts/geist-mono-var.ttf\") format(\"truetype\")"
+      "new": "url(\"/product/_astro/PPSupplyMono-Regular.CcDbH3Bk.woff2\") format(\"woff2\")"
     }
   ],
   "html_selectors": [
@@ -243,7 +303,7 @@
       "id": "visual-journal-back-ja",
       "scope": "visual/_next/static/chunks/pages/journal-*.js",
       "match_type": "exact",
-      "old": "ハーフ オブ エイトへ戻る",
+      "old": "\u30cf\u30fc\u30d5 \u30aa\u30d6 \u30a8\u30a4\u30c8\u3078\u623b\u308b",
       "new": "Back to Arun Kumar Yadav"
     },
     {
@@ -257,7 +317,7 @@
       "id": "visual-author-alt-ja",
       "scope": "visual/_next/static/chunks/pages/index-*.js",
       "match_type": "exact",
-      "old": "アントン・ソコロフ",
+      "old": "\u30a2\u30f3\u30c8\u30f3\u30fb\u30bd\u30b3\u30ed\u30d5",
       "new": "Arun Kumar Yadav"
     },
     {
@@ -271,14 +331,14 @@
       "id": "visual-greeting-ja",
       "scope": "visual/_next/static/chunks/pages/index-*.js",
       "match_type": "exact",
-      "old": "こんにちは、アントンです。",
+      "old": "\u3053\u3093\u306b\u3061\u306f\u3001\u30a2\u30f3\u30c8\u30f3\u3067\u3059\u3002",
       "new": "Hi, I'm Arun."
     },
     {
       "id": "visual-ja-jetbrains-role",
       "scope": "visual/_next/static/chunks/pages/index-*.js",
       "match_type": "exact",
-      "old": "のデザイン・戦略ディレクターを務めています。",
+      "old": "\u306e\u30c7\u30b6\u30a4\u30f3\u30fb\u6226\u7565\u30c7\u30a3\u30ec\u30af\u30bf\u30fc\u3092\u52d9\u3081\u3066\u3044\u307e\u3059\u3002",
       "new": " "
     },
     {
