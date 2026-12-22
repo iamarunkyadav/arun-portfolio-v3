@@ -120,3 +120,115 @@ html,body{max-width:100%;overflow-x:clip;}
 .hero_letters .iam-l11{left:calc(615.09 / var(--to-rem));width:calc(56.65 / var(--to-rem));height:calc(57.25 / var(--to-rem));bottom:calc(-3.72 / var(--to-rem))}
 .hero_letters .iam-l12{left:calc(668.12 / var(--to-rem));width:calc(56.45 / var(--to-rem));height:calc(54.44 / var(--to-rem));bottom:calc(-2.31 / var(--to-rem))}
 }
+
+/* === ARUN LAB COLOR SYSTEM (Paper Mode + Palette A: Cobalt / Signal) === */
+:root {
+  /* 1. Light Neutral Surfaces (Paper Mode - Active Default) */
+  --paper-bg: #F2F3EE;
+  --paper-card: #FFFFFF;
+  --paper-card-secondary: #DADBD7;
+  --paper-ink: #0C0C0E;
+  --paper-muted: #52525B;
+
+  /* 2. Mid-Grey Neutral Surfaces (Concrete Mode) */
+  --concrete-bg: #D8D9D5;
+  --concrete-card: #EAEBE7;
+  --concrete-card-secondary: #C8C9C4;
+  --concrete-ink: #0A0A0B;
+  --concrete-muted: #3F3F46;
+
+  /* 3. Dark Neutral Surfaces (Dark & Stage Modes) */
+  --dark-bg: #111113;
+  --dark-card: #1A1A1E;
+  --dark-card-elevated: #232329;
+  --stage-bg: #141414;
+  --stage-radial: #232328;
+  --midnight-bg: #07101A;
+  --dark-ink: #F2F3EE;
+  --dark-muted: #A1A1AA;
+  --midnight-cream: #F1EAE0;
+
+  /* 4. Additional Card & Utility Neutrals */
+  --ink-black: #0C0C0E;
+  --card-white: #FFFFFF;
+  --warm-beige: #DDD4C1;
+
+  /* 5. Multi-Palette Accent Sets */
+  --accent-a-primary: #0022FF;
+  --accent-a-secondary: #FF3B00;
+  --accent-a-tertiary: #F7B7CA;
+  --accent-b-primary: #4B3CFA;
+  --accent-b-secondary: #F1480E;
+  --accent-b-tertiary: #F7B7CA;
+  --accent-c-primary: #5638FF;
+  --accent-c-secondary: #F2B705;
+  --accent-c-tertiary: #E676E8;
+  --accent-d-primary: #16B846;
+  --accent-d-secondary: #FFD21E;
+  --accent-d-tertiary: #307DF6;
+
+  /* 6. Extended Mood Board Swatches */
+  --swatch-klein-blue: #0022FF;
+  --swatch-cobalt-blue: #0047FF;
+  --swatch-royal-blue: #307DF6;
+  --swatch-electric-violet: #4B3CFA;
+  --swatch-riso-violet: #5638FF;
+  --swatch-signal-orange: #FF3B00;
+  --swatch-vermilion: #FA3E19;
+  --swatch-bright-orange: #FF5400;
+  --swatch-blush-pink: #F7B7CA;
+  --swatch-bubblegum-pink: #F49AC2;
+  --swatch-orchid-magenta: #E676E8;
+  --swatch-sun-yellow: #FFD21E;
+  --swatch-caution-yellow: #FFD426;
+  --swatch-cadmium-amber: #F2B705;
+  --swatch-kelly-green: #16B846;
+  --swatch-acid-green: #16A34A;
+
+  /* 7. Semantic / Window Dot Indicators */
+  --dot-red: #FF5F56;
+  --dot-yellow: #FFBD2E;
+  --dot-green: #27C93F;
+
+  /* Active Lab theme bindings (Paper Mode + Palette A) */
+  --black: var(--paper-bg);
+  --light: var(--paper-ink);
+  --red: var(--accent-a-primary);
+  --letter-start-color: #0C0C0E;
+  --letter-end-color: #0022FF;
+}
+
+/* Color-only overrides (zero layout/typography/component changes) */
+html, body, main {
+  background-color: var(--paper-bg) !important;
+  color: var(--paper-ink) !important;
+}
+.loader {
+  background-color: var(--paper-bg) !important;
+  color: var(--paper-ink) !important;
+}
+.nav_burger, .nav_cta, .flip-page_cta, .flip-page_close {
+  background-color: var(--accent-a-primary) !important;
+  color: var(--card-white) !important;
+  border-color: var(--paper-ink) !important;
+}
+.nav_burger:hover, .nav_cta:hover {
+  background-color: var(--accent-a-secondary) !important;
+}
+.nav_side-logo {
+  color: var(--accent-a-primary) !important;
+}
+.hero_cols, .hero_line, .falling-text, .awards, .footer {
+  color: var(--paper-ink) !important;
+}
+.falling-text span {
+  color: var(--accent-a-primary) !important;
+}
+.flip-page {
+  background-color: var(--paper-card) !important;
+  color: var(--paper-ink) !important;
+  border-color: var(--paper-ink) !important;
+}
+.card, .project_item, .case-hero_item {
+  border-color: var(--paper-ink) !important;
+}
