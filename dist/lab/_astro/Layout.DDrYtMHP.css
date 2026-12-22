@@ -141,3 +141,36 @@ html, body, main, .loader {
 .nav_side-logo, .falling-text span {
   color: #0022FF !important;
 }
+
+/* === LAB ORIGINAL REFERENCE FONTS (stabondar.com: PP Neue Machina) === */
+@font-face {
+  font-family: "NeueMachina";
+  src: url("/lab/_astro/PPNeueMachina-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NeueMachina";
+  src: url("/lab/_astro/PPNeueMachina-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Machina";
+  src: url("/lab/_astro/PPNeueMachina-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Machina";
+  src: url("/lab/_astro/PPNeueMachina-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+html, body, main, button, input, textarea, .hero_cols, .hero_line, .falling-text, .nav_item, .footer {
+  font-family: "NeueMachina", "PP Neue Machina", "Manrope", sans-serif !important;
+}
