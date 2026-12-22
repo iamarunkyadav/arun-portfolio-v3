@@ -203,16 +203,43 @@ const initSpline = () => {
   if (!canvas || canvas.dataset.splineLoaded) return;
   canvas.dataset.splineLoaded = "1";
   const app = new Application(canvas);
-  app.load("/product/assets/3d/mA5WGudKTnwXiBqR.splinecode").then(() => {
-    const targets = ["Body", "Shoes", "Shirt", "ShirtButton"];
-    targets.forEach((name) => {
-      const obj = app.findObjectByName(name);
-      if (!obj) return;
-      try { obj.color = "#0081FF"; } catch (e) {}
+  const TARGET_NAMES = new Set(["Body", "Shoes", "Shirt", "ShirtButton"]);
+  let blend = 0, targetBlend = 0, raf = 0;
+  const objs = [];
+  const origCols = new Map();
+  function setTint(t) {
+    const r = Math.round(255 + (0 - 255) * t);
+    const g = Math.round(255 + (129 - 255) * t);
+    const b = Math.round(255 + (255 - 255) * t);
+    const hex = "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+    for (const obj of objs) {
+      try { obj.color = hex; } catch (e) {}
       if (obj.material && obj.material.color && typeof obj.material.color.set === "function") {
-        obj.material.color.set("#0081FF");
+        obj.material.color.set(hex);
+      }
+    }
+  }
+  function animate() {
+    blend += (targetBlend - blend) * 0.12;
+    if (Math.abs(targetBlend - blend) < 0.005) blend = targetBlend;
+    setTint(blend);
+    if (blend !== targetBlend) raf = requestAnimationFrame(animate);
+    else raf = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(animate); }
+  app.load("/product/assets/3d/mA5WGudKTnwXiBqR.splinecode").then(() => {
+    TARGET_NAMES.forEach((name) => {
+      const obj = app.findObjectByName(name);
+      if (obj) objs.push(obj);
+    });
+    app.addEventListener("mouseHover", (e) => {
+      if (e && e.target && TARGET_NAMES.has(e.target.name)) {
+        targetBlend = 1; kick();
+      } else {
+        targetBlend = 0; kick();
       }
     });
+    canvas.addEventListener("mouseleave", () => { targetBlend = 0; kick(); });
   });
 };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSpline);
